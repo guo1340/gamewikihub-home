@@ -1,16 +1,17 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Which GameWikiHub Game Should You Play First? - Beginner Recommendations</title>
+    <title>Which Game Should You Play First? Compare 9 Games | GameWikiHub</title>
     <meta
       name="description"
-      content="A beginner recommendation guide for choosing between Project Zomboid, RimWorld, Kenshi, Dwarf Fortress, Foxhole, Vintage Story, Starsector, Caves of Qud, and Mewgenics."
+      content="Compare nine survival, colony and tactics games by group, session length and risk. Get two picks with a first-session goal and a reason to skip each."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://gamewikihub.com/which-game-should-you-play-first" />
     <link rel="stylesheet" href="/css/style.css?v=20261217" />
+    <link rel="stylesheet" href="/css/finder.css?v=20261217-2" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script defer src="/js/layout.js?v=20260604-1"></script>
     <script defer src="/js/ads.js?v=20260525-4"></script>
@@ -36,188 +37,143 @@
       <div data-include="/partials/sidebar-left-main.html"></div>
 
       <main>
-        <article class="page guide-page">
-          <h1>Which GameWikiHub Game Should You Play First?</h1>
-          <div class="breadcrumb">Home / Beginner Recommendations</div>
+        <article class="page guide-page game-guide">
+          <h1>Which game should you play first?</h1>
+          <p class="lede">Pick a game for tonight. Compare a first goal, what you could lose and a reason to skip each pick.</p>
 
-          <p class="lede">
-            GameWikiHub covers games that tend to become hobbies, not weekend
-            distractions. The hard part is choosing where to begin. The best
-            first game is not the one with the most systems; it is the one whose
-            failures sound fun to you.
-          </p>
-
-          <section id="finder" hidden>
-            <h2>Find your next game</h2>
-            <div class="choices">
-              <label>Playing with<select id="party"><option value="solo">Just me</option><option value="friends">A friend</option><option value="many">A large team</option></select></label>
-              <label>Favorite activity<select id="activity"><option value="survival">Survive &amp; craft</option><option value="manage">Manage a colony</option><option value="explore">Explore &amp; trade</option><option value="tactics">Plan battles</option></select></label>
-              <label>Preferred pace<select id="pace"><option value="pause">Pause and plan</option><option value="real">Stay in the action</option></select></label>
+          <section id="finder" aria-label="Game finder">
+            <form id="finder-form" hidden>
+              <div class="choices">
+                <label>Playing with<select id="party" name="party"><option value="solo">Solo</option><option value="friends">A friend</option><option value="many">A large team</option></select></label>
+                <label>Favorite activity<select id="activity" name="activity"><option value="survival">Survive &amp; craft</option><option value="manage">Manage a base</option><option value="explore">Explore</option><option value="tactics">Plan battles</option></select></label>
+                <label>Time tonight<select id="session" name="session"><option value="short">Under an hour</option><option value="long">An hour or more</option></select></label>
+                <label>After a setback<select id="loss" name="loss"><option value="retry">I want a fallback</option><option value="risk">I can take a loss</option></select></label>
+                <label>Preferred pace<select id="pace" name="pace"><option value="pause">Time to think</option><option value="real">In the action</option></select></label>
+                <button type="reset">Reset choices</button>
+              </div>
+            </form>
+            <div id="selection" hidden>
+              <h2 id="match-title">Two games to try</h2>
+              <div class="picks" id="results" aria-live="polite" aria-atomic="true"></div>
             </div>
-            <div id="results" aria-live="polite"></div>
-            <small>We filter by group size, then favor your activity and preferred pace. These are editorial picks for the games we cover.</small>
+            <noscript>The comparison below includes both session goals for all nine games. For two players, start with Project Zomboid and Vintage Story. For a public team, compare the two Foxhole roles.</noscript>
           </section>
-          <script defer src="/js/finder.js"></script>
-          <h2>Overview</h2>
-          <p>
-            If you want the safest recommendation for a single-player beginner,
-            start with <a href="https://rimworld.gamewikihub.com/" target="_blank" rel="noopener noreferrer">RimWorld</a>
-            or <a href="https://project-zomboid.gamewikihub.com/" target="_blank" rel="noopener noreferrer">Project Zomboid</a>.
-            RimWorld teaches colony management through readable feedback.
-            Project Zomboid teaches survival through grounded consequences. If
-            you already know you enjoy unforgiving sandboxes, <a href="https://kenshi.gamewikihub.com/" target="_blank" rel="noopener noreferrer">Kenshi</a>
-            and <a href="https://dwarf-fortress.gamewikihub.com/" target="_blank" rel="noopener noreferrer">Dwarf Fortress</a>
-            are richer but rougher starts.
-          </p>
 
-          <h2>Why It Matters</h2>
-          <p>
-            Deep games create bad first impressions when players choose the
-            wrong kind of difficulty. A player who wants tense scavenging may
-            find Dwarf Fortress too abstract. A player who wants grand
-            simulation may find Project Zomboid too personal and slow. A player
-            who wants multiplayer teamwork may bounce off every solo sandbox and
-            should probably be looking at <a href="https://foxhole.gamewikihub.com/" target="_blank" rel="noopener noreferrer">Foxhole</a>
-            instead. Matching the game to the player matters more than ranking
-            every game on a single ladder.
-          </p>
-
-          <h2>Practical Uses</h2>
-          <table class="recommendation-table">
-            <thead>
-              <tr>
-                <th>You Want</th>
-                <th>Start With</th>
-                <th>Why</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Readable colony strategy</td>
-                <td>RimWorld</td>
-                <td>Clear UI, strong feedback, excellent guides, and a huge mod scene.</td>
-              </tr>
-              <tr>
-                <td>Grounded survival tension</td>
-                <td>Project Zomboid</td>
-                <td>Every wound, sound, and bad looting route can matter.</td>
-              </tr>
-              <tr>
-                <td>Emergent sandbox stories</td>
-                <td>Kenshi</td>
-                <td>The world is hostile, weird, and happy to let failure become progress.</td>
-              </tr>
-              <tr>
-                <td>Maximum simulation depth</td>
-                <td>Dwarf Fortress</td>
-                <td>Fortress management, world history, megaprojects, and deep systems.</td>
-              </tr>
-              <tr>
-                <td>Team-based logistics warfare</td>
-                <td>Foxhole</td>
-                <td>Persistent war where supply chains and communication matter.</td>
-              </tr>
-              <tr>
-                <td>Slow crafting survival</td>
-                <td>Vintage Story</td>
-                <td>Seasons, farming, pottery, metallurgy, and preparation-driven progression.</td>
-              </tr>
-              <tr>
-                <td>Fleet combat and campaign planning</td>
-                <td>Starsector</td>
-                <td>Ship builds, economy, colonies, and tactical battles in one sandbox.</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h2>Strengths</h2>
-          <p>
-            RimWorld is the strongest first pick because the player can see why
-            a colony failed. Project Zomboid is the best first survival pick
-            because the fantasy is immediately understandable: do not get bitten,
-            do not starve, do not panic. Foxhole is the best multiplayer pick
-            because even low-skill jobs matter if you are willing to communicate.
-            Vintage Story is the best crafting-first pick because its early
-            progression gives ordinary objects real weight.
-          </p>
-          <p>
-            Kenshi, Dwarf Fortress, Caves of Qud, and Starsector are slightly
-            harder first recommendations, but they have enormous upside. Kenshi
-            is for players who like stories that come from systems rather than
-            quests. Dwarf Fortress is for simulation-first players. Caves of Qud
-            is for build tinkerers and roguelike explorers. Starsector is for
-            players who want to optimize fleets and then personally fly the
-            consequences into battle.
-          </p>
-
-          <h2>Weaknesses</h2>
-          <p>
-            RimWorld can make some players feel like they are managing a visible
-            game system rather than a world. Project Zomboid can punish tiny
-            mistakes with long recovery arcs. Kenshi gives very little direction.
-            Dwarf Fortress requires patience even in its friendlier Steam form.
-            Foxhole depends heavily on other players and current-war context.
-            Vintage Story is slow by design. Starsector can overwhelm players
-            who try to learn ships, economy, combat, and colonies all at once.
-            Caves of Qud is brilliant but unapologetically dense.
-          </p>
-
-          <h2>Community Opinions</h2>
-          <p>
-            Beginner recommendation threads tend to reveal the same divide:
-            players recommend the game that gave them the best failure story.
-            Project Zomboid fans remember their first bad bite. RimWorld fans
-            remember the colonist who ruined everything at the worst possible
-            moment. Kenshi fans remember crawling away from a fight and calling
-            it progress. Foxhole players remember the first time they realized a
-            truckload of supplies changed a frontline. Those stories are a better
-            buying guide than any raw feature checklist.
-          </p>
-
-          <h2>Common Mistakes</h2>
-          <ul>
-            <li>Starting with the most complex game because it sounds like the "best value."</li>
-            <li>Ignoring whether you prefer solo play, co-op, or large-scale multiplayer.</li>
-            <li>Installing overhaul mods before learning the base loop.</li>
-            <li>Judging a game by its first UI struggle instead of its long-term decision space.</li>
-            <li>Trying to play every deep game blind even when beginner guides would prevent frustration.</li>
-          </ul>
-
-          <h2>Recommendations</h2>
-          <p>
-            My practical order for most curious players is: RimWorld first,
-            Project Zomboid second, then whichever specialist game fits your
-            taste. Choose Kenshi for hostile sandbox travel, Dwarf Fortress for
-            simulation depth, Vintage Story for crafting survival, Starsector for
-            fleet-building, Foxhole for multiplayer logistics, and Caves of Qud
-            for weird roguelike experimentation. Mewgenics is a different kind
-            of pick: choose it when you want tactical runs, genetics, synergies,
-            and roguelike strategy rather than an open-ended survival world.
-          </p>
-
-          <p>
-            After you pick a game, do not start with the database pages. Start
-            with beginner guides, strategy pages, and mistake lists. Those pages
-            teach the mental model. The database becomes useful after you know
-            what problem you are trying to solve.
-          </p>
-
-          <p class="source-note">
-            Research note: this page reflects recurring beginner questions and
-            recommendation debates from Reddit, Steam Community discussions,
-            official update notes, and long-running player guide conversations.
-          </p>
-
-          <h2>Related Articles</h2>
-          <div class="related-links">
-            <a href="/best-survival-games-2026.html">Best Survival Games in 2026</a>
-            <a href="/rimworld-vs-dwarf-fortress.html">RimWorld vs Dwarf Fortress</a>
-            <a href="https://rimworld.gamewikihub.com/getting-started/beginner-guide/" target="_blank" rel="noopener noreferrer">RimWorld Beginner Guide</a>
-            <a href="https://project-zomboid.gamewikihub.com/guides/first-day-survival/" target="_blank" rel="noopener noreferrer">Project Zomboid First Day Survival</a>
-            <a href="https://foxhole.gamewikihub.com/guides/first-deployment/" target="_blank" rel="noopener noreferrer">Foxhole First Deployment</a>
-            <a href="https://starsector.gamewikihub.com/guides/" target="_blank" rel="noopener noreferrer">Starsector Guides</a>
-          </div>
+          <details>
+            <summary>How we choose your matches</summary>
+            <p>We first filter by group. For a friend, we picked two games where you can play together outside a public war. For a large team, we compare two jobs in Foxhole, the one persistent war in this list.</p>
+            <p>Our editorial scoring gives four points for the activity, two for your approach to loss, two for session length and one for pace. Ties follow the comparison order below. Each result lists the preferences it matched.</p>
+            <p>For example, solo survival with a short session, a fallback and time to think gives Vintage Story seven points and Project Zomboid six. Change to accepting a loss and Project Zomboid moves ahead, eight to five.</p>
+            <p>Session goals help you decide where to stop. The hour cutoff is a planning choice. We haven’t timed these tasks. Pace describes the suggested activity. A fallback can mean a save, a setting, a reserve or another way to contribute. Check the game notes before counting on a reload.</p>
+          </details>
+          <details id="catalog" open>
+            <summary>Compare all nine games and check sources</summary>
+            <div class="picks">
+              <section class="pick" data-party="solo" data-activity="manage" data-pace="pause" data-session="short" data-loss="retry">
+                <h3>RimWorld</h3>
+                <p class="genre">Colony management · Solo</p>
+                <p>Start with Reload anytime so you can revisit a decision. Commitment mode limits you to a single save.</p>
+                <p data-goal="short"><strong>Short session</strong> · Pick a safe spot for the first beds and a place for food.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Plan a route from the food store to the kitchen, then check where a raid could interrupt it.</p>
+                <p class="skip"><strong>Skip if</strong> · You want to control one adventurer and leave the rest of the settlement to itself.</p>
+                <a class="start" href="https://rimworld.gamewikihub.com/getting-started/first-week-survival/">Plan your first week →</a>
+                <p class="references">Sources · <a href="https://store.steampowered.com/app/294100/RimWorld/">Colony management</a> · <a href="https://rimworldwiki.com/wiki/AI_Storytellers">Save modes</a></p>
+              </section>
+              <section class="pick" data-party="solo" data-activity="manage" data-pace="pause" data-session="long" data-loss="risk">
+                <h3>Dwarf Fortress</h3>
+                <p class="genre">Fortress planning · Solo</p>
+                <p>The tutorials introduce fortress building. Your growing settlement can still lose dwarves to starvation.</p>
+                <p data-goal="short"><strong>Short session</strong> · Follow the tutorial until you can identify where the food goes.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Sketch a dining area and work out how food will get there from storage.</p>
+                <p class="skip"><strong>Skip if</strong> · Following one missing resource through an entire settlement sounds like a chore.</p>
+                <a class="start" href="https://dwarf-fortress.gamewikihub.com/beginner-guide/first-fortress-tutorial/">Start a fortress →</a>
+                <p class="references">Sources · <a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/">Tutorials and threats</a></p>
+              </section>
+              <section class="pick" data-party="solo friends" data-activity="survival" data-pace="real" data-session="short" data-loss="risk">
+                <h3>Project Zomboid</h3>
+                <p class="genre">Zombie survival · Solo or co-op</p>
+                <p>Loot a neighborhood alone or in co-op. If your solo survivor dies, you can continue the same save with a new character.</p>
+                <p data-goal="short"><strong>Short session</strong> · Choose one nearby building and identify two ways out before you enter.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Plan a supply loop back to shelter. Agree on a meeting point if you split up.</p>
+                <p class="skip"><strong>Skip if</strong> · Starting another survivor after a fatal mistake would spoil the evening.</p>
+                <a class="start" href="https://project-zomboid.gamewikihub.com/guides/first-day-survival/">Plan your first day →</a>
+                <p class="references">Sources · <a href="https://store.steampowered.com/app/108600/Project_Zomboid/">Co-op options</a> · <a href="https://projectzomboid.com/blog/news/2020/08/covoid-19/">Continuing a save</a></p>
+              </section>
+              <section class="pick" data-party="solo friends" data-activity="survival" data-pace="pause" data-session="long" data-loss="retry">
+                <h3>Vintage Story</h3>
+                <p class="genre">Crafting and shelter · Solo or co-op</p>
+                <p>Open a solo world to a friend and choose whether players keep their inventory on death. With ad-hoc hosting, the host needs to stay in the world.</p>
+                <p data-goal="short"><strong>Short session</strong> · Choose the death setting and pick a shared place to leave supplies.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Pick a site for shelter and decide which materials to gather first.</p>
+                <p class="skip"><strong>Skip if</strong> · You want to keep playing in a friend’s hosted world after they quit for the night.</p>
+                <a class="start" href="https://vintage-story.gamewikihub.com/getting-started/first-day-guide/">Set up your first day →</a>
+                <p class="references">Sources · <a href="https://www.vintagestory.at/">Survival sandbox</a> · <a href="https://www.vintagestory.at/selfhosting/">Hosting</a> · <a href="https://wiki.vintagestory.at/World_Configuration">Death settings</a></p>
+              </section>
+              <section class="pick" data-party="solo" data-activity="explore" data-pace="pause" data-session="short" data-loss="retry">
+                <h3>Caves of Qud</h3>
+                <p class="genre">Turn-based exploration · Solo</p>
+                <p>Explore one turn at a time. Roleplay mode lets you return to a checkpoint, while Classic makes death permanent.</p>
+                <p data-goal="short"><strong>Short session</strong> · Choose a mode and learn what one of your character’s abilities does.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Leave a settlement with a return route in mind. Turn back after one unfamiliar encounter.</p>
+                <p class="skip"><strong>Skip if</strong> · You would rather solve problems through reflexes than read through ability descriptions.</p>
+                <a class="start" href="https://caves-of-qud.gamewikihub.com/beginner-guide/beginner-guide/">Choose your first character →</a>
+                <p class="references">Sources · <a href="https://store.steampowered.com/app/333640/Caves_of_Qud/">Combat</a> · <a href="https://store.steampowered.com/news/posts/?appids=333640&amp;enddate=1636177861&amp;feed=steam_community_announcements">Modes and checkpoints</a></p>
+              </section>
+              <section class="pick" data-party="solo" data-activity="explore" data-pace="real" data-session="long" data-loss="risk">
+                <h3>Kenshi</h3>
+                <p class="genre">Squad travel · Solo</p>
+                <p>Lead a squad in an open world. A beating can leave a character injured and dependent on another squad member.</p>
+                <p data-goal="short"><strong>Short session</strong> · Find a town and work out where to retreat before leaving it.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Scout a route between two towns. Keep one squad member ready to help the others.</p>
+                <p class="skip"><strong>Skip if</strong> · You want a quest to tell you exactly where to travel next.</p>
+                <a class="start" href="https://kenshi.gamewikihub.com/guides/surviving-first-week/">Plan your first journey →</a>
+                <p class="references">Sources · <a href="https://store.steampowered.com/app/233860/Kenshi/">Squads and injuries</a></p>
+              </section>
+              <section class="pick" data-party="solo" data-activity="tactics" data-pace="pause" data-session="short" data-loss="risk">
+                <h3>Mewgenics</h3>
+                <p class="genre">Turn-based tactics · Solo</p>
+                <p>Position a team of cats in turn-based fights. Cats that return can carry scars, and breeding shapes future teams.</p>
+                <p data-goal="short"><strong>Short session</strong> · Read one ability and predict which tiles it will affect before you use it.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Compare two cats’ abilities and plan a turn where one sets up the other.</p>
+                <p class="skip"><strong>Skip if</strong> · You want to stick with a single permanent lineup.</p>
+                <a class="start" href="https://mewgenics.gamewikihub.com/guides/beginner-guide/">Learn your first team →</a>
+                <p class="references">Sources · <a href="https://store.steampowered.com/app/686060/Mewgenics/">Battles and breeding</a></p>
+              </section>
+              <section class="pick" data-party="solo" data-activity="tactics" data-pace="real" data-session="long" data-loss="retry">
+                <h3>Starsector</h3>
+                <p class="genre">Fleet command · Solo</p>
+                <p>Command a fleet in a single-player campaign. Fuel and supplies matter on the way to a fight and on the way home.</p>
+                <p data-goal="short"><strong>Short session</strong> · Check both reserves before leaving port. Pick a nearby destination.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Plan an out-and-back trip. Allow for an unexpected fight on the return leg.</p>
+                <p class="skip"><strong>Skip if</strong> · You want to jump straight from one battle to another without checking the cost of travel.</p>
+                <a class="start" href="https://starsector.gamewikihub.com/beginner-guides/beginner-survival-guide/">Prepare your fleet →</a>
+                <p class="references">Sources · <a href="https://en.wikipedia.org/wiki/Starsector">Single-player overview</a> · <a href="https://ingamescientist.substack.com/p/looking-for-an-open-world-immersive">Fuel and supplies review</a></p>
+              </section>
+              <section class="pick" data-party="many" data-activity="manage survival" data-pace="pause" data-session="long" data-loss="retry">
+                <h3>Foxhole · Logistics</h3>
+                <p class="genre">Public war · supply · Large team</p>
+                <p>Other players produce and deliver the supplies soldiers use. A war can continue for weeks.</p>
+                <p data-goal="short"><strong>Short session</strong> · Look for one supply request and work out which destination it names.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Coordinate a delivery with another player and check whether the route is still open.</p>
+                <p class="skip"><strong>Skip if</strong> · You want a private session where you control when the world stops.</p>
+                <a class="start" href="https://foxhole.gamewikihub.com/guides/logistics-quickstart/">Try a supply run →</a>
+                <p class="references">Sources · <a href="https://store.steampowered.com/app/505460/Foxhole/">Player logistics</a></p>
+              </section>
+              <section class="pick" data-party="many" data-activity="explore tactics" data-pace="real" data-session="short" data-loss="risk">
+                <h3>Foxhole · Front line</h3>
+                <p class="genre">Public war · combat · Large team</p>
+                <p>You fight alongside other players in the same persistent war. What happens to this front also depends on the other soldiers.</p>
+                <p data-goal="short"><strong>Short session</strong> · Pick a front and ask a nearby group where it needs help.</p>
+                <p data-goal="long"><strong>Longer session</strong> · Follow one group, identify its supply route and help it hold a position.</p>
+                <p class="skip"><strong>Skip if</strong> · You want to play at your own pace without coordinating with strangers.</p>
+                <a class="start" href="https://foxhole.gamewikihub.com/guides/first-deployment/">Join a front →</a>
+                <p class="references">Sources · <a href="https://store.steampowered.com/app/505460/Foxhole/">Multiplayer warfare</a></p>
+              </section>
+            </div>
+          </details>
+          <p class="reviewed">Reviewed December 17, 2026 · <a href="/contact">Report a correction</a> · <a href="/news/">Check recent game updates</a></p>
         </article>
+        <script defer src="/js/finder.js?v=20261217-2"></script>
       </main>
 
       <div data-include="/partials/sidebar-right-featured.html"></div>
@@ -226,11 +182,3 @@
     <div data-include="/partials/footer.html"></div>
   </body>
 </html>
-
-
-
-
-
-
-
-

@@ -1,34 +1,39 @@
 (() => {
-  const games = [
-    ['project-zomboid','Project Zomboid','survival','real','solo friends','/guides/first-day-survival','Scavenge a neighborhood and plot a way back. A single risky trip can end a run.'],
-    ['rimworld','RimWorld','manage','pause','solo','/getting-started/first-week-survival','Look after a few colonists whose relationships affect daily life. Expect setbacks even when the base runs well.'],
-    ['dwarf-fortress','Dwarf Fortress','manage','pause','solo','/beginner-guide/first-fortress-tutorial','Build production chains across a mountain fortress. Diagnosing why a job stalled is part of the game.'],
-    ['vintage-story','Vintage Story','survival','real','solo friends','/getting-started/first-day-guide','Learn hands-on crafting and plan for winter. Basic tools take time to make.'],
-    ['kenshi','Kenshi','explore','pause','solo','/guides/surviving-first-week','Take a squad between towns and survive bad fights. You set your own goals with little direction.'],
-    ['caves-of-qud','Caves of Qud','explore','pause','solo','/beginner-guide/beginner-guide/','Build a strange character and explore turn by turn. Unfamiliar effects demand careful reading.'],
-    ['starsector','Starsector','tactics','pause','solo','/beginner-guides/beginner-survival-guide','Fit a fleet and command battles. Fuel and supply bills follow you between fights.'],
-    ['mewgenics','Mewgenics','tactics','pause','solo','/guides/beginner-guide','Plan turn-based fights with a changing cast of cats. Your best lineup may be temporary.'],
-    ['foxhole','Foxhole','tactics','real','friends many','/guides/logistics-quickstart/','Supply a persistent multiplayer front. Other players shape the war even while you are away.']
-  ];
-  const panel = document.getElementById('finder');
-  const [party, activity, pace] = panel.querySelectorAll('select');
-  function update(){
-    const score = g => (g[2] === activity.value ? 2 : 0) + (g[3] === pace.value ? 1 : 0);
-    const picks = games.filter(g=>g[4].split(' ').includes(party.value))
-      .sort((a,b)=>score(b)-score(a)).slice(0,2);
-    const result = panel.querySelector('#results');
-    result.replaceChildren();
-    picks.forEach(([key,name,,,,route,reason])=>{
-      const p = document.createElement('p');
-      const a = document.createElement('a');
-      a.href = 'https://' + key + '.gamewikihub.com' + route;
-      a.textContent = name + ' starter guide →';
-      p.append(a, document.createElement('br'), reason);
-      result.append(p);
+  const form = document.getElementById('finder-form');
+  const catalog = document.getElementById('catalog');
+  const results = document.getElementById('results');
+  const cards = [...catalog.querySelectorAll('[data-party]')];
+  const weights = {activity: 4, loss: 2, session: 2, pace: 1};
+  const fits = (card, key) => card.dataset[key].split(' ').includes(form.elements[key].value);
+  function update() {
+    const ranked = cards.filter(card => fits(card, 'party')).map(card => {
+      const hits = Object.keys(weights).filter(key => fits(card, key));
+      return {card, hits, points: hits.reduce((sum, key) => sum + weights[key], 0)};
+    }).sort((a, b) => b.points - a.points);
+    if (!ranked.length || [...form.querySelectorAll('select')].some(field => !field.value)) {
+      results.textContent = 'Choose an option in every field or reset the finder.';
+      return;
+    }
+    const many = form.elements.party.value === 'many';
+    document.getElementById('match-title').textContent = many
+      ? 'One public war, two roles' : 'Two games to try';
+    const winners = ranked.slice(0, 2).map(({card, hits}, index) => {
+      const node = card.cloneNode(true);
+      node.querySelector('[data-goal="' + (form.elements.session.value === 'short' ? 'long' : 'short') + '"]').remove();
+      node.querySelector('.references').remove();
+      const reason = document.createElement('p');
+      reason.className = 'fit';
+      reason.textContent = (index ? '02' : '01') + '  /  ' + ['party', ...hits]
+        .map(key => form.elements[key].selectedOptions[0].textContent).join(' · ');
+      node.prepend(reason);
+      return node;
     });
+    results.replaceChildren(...winners);
   }
-  panel.addEventListener('change',update);
-  panel.hidden=false;
+  form.addEventListener('change', update);
+  form.addEventListener('reset', () => setTimeout(update, 0));
   update();
-  if(location.hash==='#finder') panel.scrollIntoView();
+  form.hidden = false;
+  catalog.open = false;
+  document.getElementById('selection').hidden = false;
 })();

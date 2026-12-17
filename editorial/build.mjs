@@ -82,7 +82,12 @@ ${header}
 ${footer}</body></html>
 `;
 }
-const guide = n=> (n.game==="steam"?origin:"https://"+n.game+".gamewikihub.com")+n.guide;
+function guide(n) {
+  if (n.game === "steam") return origin + n.guide;
+  const [route, fragment] = n.guide.split("#");
+  const directory = route.endsWith("/") ? route : route + "/";
+  return "https://" + n.game + ".gamewikihub.com" + directory + (fragment ? "#" + fragment : "");
+}
 function timing(n){
   if(!["Sale","Deal"].includes(n.kind)) return "";
   const offer=n.kind==="Deal"?`<p>Observed in ${esc(n.region)} on ${esc(n.checked)} at ${esc(n.currency)} ${n.price} (regular ${n.regular}). Check the store for current pricing.</p>`:"";

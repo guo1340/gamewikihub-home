@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2e254f"/><stop offset=".45" stop-color="#ae506d"/><stop offset=".77" stop-color="#ffac60"/></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe7a6"/><stop offset="1" stop-color="#ff9350"/></linearGradient>
+  <path id="pine" d="M0 0l-7 21h4l-8 17h6l-11 20h13v12h6V58h13L5 38h6L3 21h4Z"/>
+  <g id="grove"><use href="#pine" x="0" y="12"/><use href="#pine" x="18" y="0"/><use href="#pine" x="37" y="8"/><use href="#pine" x="51" y="23"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v280H0z"/>
+<circle cx="527" cy="148" r="93" fill="#ffb36c" opacity=".12"/>
+<circle cx="527" cy="148" r="71" fill="url(#sun)"/>
+<path stroke="#ec916a" stroke-width="4" d="M436 143h180m-175 14h183m-203 15h180"/>
+<path fill="#ffdba5" d="M276 20h3v3h-3zM437 49h3v3h-3zM581 16h3v3h-3zM740 42h2v2h-2zM322 62h2v2h-2zM399 14h2v2h-2zM473 68h2v2h-2zM518 33h2v2h-2zM615 92h3v3h-3zM722 79h3v3h-3zM773 35h3v3h-3z"/>
+<path fill="#ae4c60" d="M0 190L340 93l60 57 33-11 60 40 58-21 55-34 26 9 73-30 47 17 48-34v194H0z"/>
+<path fill="#713c61" d="M0 122l221-14 55 38 57-5 35 16 33-3 82 36 62-7 58-29 47 1 89-19 61-39v183H0z"/>
+<path fill="#41294c" d="M0 95l245 67 90 3 78 27 109 22 140-36 79-1 59-35v138H0z"/>
+<g fill="#211c34"><use href="#grove" x="706" y="136"/><use href="#grove" x="756" y="111"/><use href="#grove" x="342" y="161"/>
+<path d="M0 186h346l132 40 55 1 69-30 104-7 94-17v107H0z"/>
+<path d="M611 115h90v6h-90zM622 90h68v26h-68zM612 90l44-17 44 17z"/>
+<g fill="#ffd88c"><path d="M627 94h13v12h-13zM645 94h13v12h-13zM663 94h10v12h-10zM678 94h7v12h-7z"/></g>
+</g>
+<g fill="none" stroke="#211c34"><path stroke-width="6" d="M629 118l-10 86m62-86 10 86"/><path stroke-width="3" d="M628 120l58 39h-62l64 40m-7-79-57 39m62-1-65 43M655 83V37m-12 25h24m-56 54v-10h90v10"/></g>
+<circle cx="655" cy="37" r="4" fill="#ffdb93"/>
+<path d="M644 27q-10 10 0 20m22-20q10 10 0 20m-30-28q-17 18 0 36m38-36q17 18 0 36" fill="none" stroke="#ffb76e" stroke-width="2.5"/>
+<g fill="#131423"><path d="M0 201l235-14 232 67h103l143-23 87-16v65H0z"/><use href="#grove" x="385" y="201"/><use href="#grove" x="698" y="188"/><use href="#grove" x="753" y="170"/></g>
+</svg>

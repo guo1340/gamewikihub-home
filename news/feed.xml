@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
+<title>GameWikiHub news</title><link>https://gamewikihub.com/news/</link><description>Independent updates for strategy and survival players.</description>
+<atom:link href="https://gamewikihub.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Steam sales - What to check before buying in the Steam Winter Sale 2026</title>
+<link>https://gamewikihub.com/news/winter-sale-2026/</link><guid>https://gamewikihub.com/news/winter-sale-2026/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 17 Dec 2026. Valve scheduled its winter sale for December 17 through January 4, with the changeover at 10 am Pacific. In Shanghai the window runs from 2 am on December 18 to 2 am on January 5. The calendar tells you when to compare prices. Individual publishers choose whether to take part. Check the base game on your own regional storefront before treating a bundle discount as a saving.</description></item>
+<item><title>Mewgenics - Butch Jobs evens out shop odds across difficulties</title>
+<link>https://gamewikihub.com/news/mewgenics-butch-jobs-shop-odds/</link><guid>https://gamewikihub.com/news/mewgenics-butch-jobs-shop-odds/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 14 Dec 2026. Beta build 1.2.21726 gives every Butch Jobs act and difficulty the same shop luck and coin reward multiplier. The shop slot reserved for a rare item now has an even chance to offer a very rare item instead. Picking a harder act solely to improve that multiplier buys you extra risk for the same rate. You can still earn different totals over two runs. And the 50% chance applies to one designated slot, so it tells you little about the rest of the shop.</description></item>
+<item><title>Project Zomboid - Build 42.23 lets you cut the power to spare fridges</title>
+<link>https://gamewikihub.com/news/zomboid-42-23-generator-load/</link><guid>https://gamewikihub.com/news/zomboid-42-23-generator-load/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 14 Dec 2026. Project Zomboid now lets you disconnect individual fridges and freezers from generator power. That gives survivors in dense neighborhoods a way to stop paying for empty appliances with scarce fuel. A single generator can cover more kitchen equipment than you intend to use. Before changing your setup, check where your food actually sits. An empty freezer can stay off. A full one in a neighboring room may still be part of your winter plan.</description></item>
+<item><title>Caves of Qud - Diaspora opens up plant and animal characters in Qud</title>
+<link>https://gamewikihub.com/news/qud-diaspora-playable-plants/</link><guid>https://gamewikihub.com/news/qud-diaspora-playable-plants/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 9 Dec 2026. Freehold Games released Diaspora into Early Access on Steam. The expansion adds playable plants and animals, a new origin for True Kin and a weapon skill tree for spears. It requires the base game. A build that relies on Cloning or Explosive Berries needs access to the plant mutation pool. For an animal, starting anatomy changes the choices you can make later. A tail, for instance, can become prehensile.</description></item>
+<item><title>Project Zomboid - Returning to a Build 41 save? Check your branch first</title>
+<link>https://gamewikihub.com/news/zomboid-legacy-save-check/</link><guid>https://gamewikihub.com/news/zomboid-legacy-save-check/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 8 Dec 2026. The Indie Stone announced the retirement of the legacy41 option and several temporary Build 42 branches. The December 14 release confirmed a temporary legacy41backup route for finishing older playthroughs. The distinction matters if your group comes back to an old server. A copy of the world protects your progress, but alone it cannot recreate the game branch and mod versions the group used.</description></item>
+<item><title>Foxhole - Foxhole gives artillery crews a faster range control</title>
+<link>https://gamewikihub.com/news/foxhole-update-68-artillery/</link><guid>https://gamewikihub.com/news/foxhole-update-68-artillery/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 7 Dec 2026. Update 68 added a shortcut for large adjustments. Hold Shift while scrolling to move in steps five times the usual size. Siege Camp specifically calls out artillery range in the release notes. A gun crew can now switch between distant targets with fewer wheel turns. The bigger step also makes it easy to overshoot a small correction from a spotter, especially when the last adjustment was a large one.</description></item>
+<item><title>RimWorld - RimWorld 1.7 moves to Waylith. What about old PCs?</title>
+<link>https://gamewikihub.com/news/rimworld-17-waylith-release/</link><guid>https://gamewikihub.com/news/rimworld-17-waylith-release/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 3 Dec 2026. Ludeon shipped its engine switch in version 1.7. The studio specifically flagged older hardware without Vulkan support as a potential barrier to starting the game. If the game fails before the main menu, a long mod list may be a distraction. A failure at launch and one that occurs only when loading a particular colony call for different checks.</description></item>
+<item><title>Mewgenics - Butch Jobs skips breeding, but take a save backup first</title>
+<link>https://gamewikihub.com/news/mewgenics-butch-jobs-beta/</link><guid>https://gamewikihub.com/news/mewgenics-butch-jobs-beta/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 2 Dec 2026. The Mewgenics 1.2 public beta introduced Butch Jobs. Butch supplies a random assortment of cats, collars and items for a run. Each act becomes available once you beat its final boss in the main story, including wins already on your save. That makes a job a good place to practise improvising with an unfamiliar team. Butch keeps the loot, so a trip here will not stock your house for the next story run. The developers also warn that opening a save in 1.2 makes it incompatible with 1.1.</description></item>
+<item><title>Vintage Story - Vintage Story previews a new way to tell if a swing hits</title>
+<link>https://gamewikihub.com/news/vintage-story-combat-preview/</link><guid>https://gamewikihub.com/news/vintage-story-combat-preview/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 19 Nov 2026. The first 1.23 preview added experimental melee collision checks. With the option enabled, the game tests where the weapon travels relative to the enemy. The developers left the experiment off by default in 1.23.0-pre.1. Two people using the same weapon in this preview could be testing different rules. A player counting misses under the old reach check and a player watching the blade pass beside a target may both have selected the same distance.</description></item>
+<item><title>Starsector - Starsector 0.98.5a puts the Sindrian Diktat in your hands</title>
+<link>https://gamewikihub.com/news/starsector-0985a-diktat/</link><guid>https://gamewikihub.com/news/starsector-0985a-diktat/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 11 Nov 2026. Starsector developer Alex Mosolov announced the release of 0.98.5a with a new Survival mode and a story that lets players influence the fate of the Sindrian Diktat. Returning players have two different reasons to revisit the game. If you want to see how a political decision plays out, a faction walkthrough written before November may leave out a choice you would rather discover yourself.</description></item>
+<item><title>Dwarf Fortress - Dwarf Fortress lets you hear what a miner breaks into</title>
+<link>https://gamewikihub.com/news/dwarf-fortress-mining-audio/</link><guid>https://gamewikihub.com/news/dwarf-fortress-mining-audio/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 9 Nov 2026. Version 53.17 changed the audio in fortress mode. Mining sounds come from the dig site, and the sound of breaking through varies with what lies beyond the rock. A cavern, water and a gem deposit each sound different. With several mining crews working at once, an unfamiliar sound can tell you when to stop following one excavation and check another. Stone muffles the work, so silence alone cannot tell you whether the miners have finished.</description></item>
+<item><title>Project Zomboid - The 42.22 preview gave crowbars a new job</title>
+<link>https://gamewikihub.com/news/zomboid-42-22-crowbars/</link><guid>https://gamewikihub.com/news/zomboid-42-22-crowbars/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 27 Oct 2026. The Indie Stone previewed a right-click action for prying open locked windows, gates, garage doors and ordinary doors with a crowbar. Security doors and jail cells resist it. Burglars get an advantage, and strength helps. One tool can now serve as both your weapon and your way into a building. Failed attempts raise the risk of damaging the crowbar, so a stubborn entrance can cost you part of your escape plan.</description></item>
+<item><title>RimWorld - RimWorld’s engine change puts big mod lists to the test</title>
+<link>https://gamewikihub.com/news/rimworld-waylith-test/</link><guid>https://gamewikihub.com/news/rimworld-waylith-test/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 12 Oct 2026. Ludeon announced Waylith for RimWorld 1.7 and opened an unstable test branch in October. The studio reported faster loading and simulation in its own tests, including a late-game colony. Starting the game and running a crowded map are different workloads. A shorter wait at the menu tells you little about the speed of a busy colony. Ludeon also warned that a yellow mod warning can simply reflect an older version tag.</description></item>
+<item><title>Caves of Qud - Qud’s two autoexplore modes trade CPU time for distance</title>
+<link>https://gamewikihub.com/news/qud-autoexplore-paths/</link><guid>https://gamewikihub.com/news/qud-autoexplore-paths/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 23 Sept 2026. Freehold Games introduced two pathfinding choices in 211.55. Standard became the default and follows the older routes. Performance reduces processor use, although your character may take a longer way around. A faster response from the computer and a shorter walk for your character are separate goals. If an indirect path carries you away from a known exit, the extra movement can matter more than the time saved calculating it.</description></item>
+<item><title>Foxhole - Foxhole’s Update 67 preview reconnects the two coasts</title>
+<link>https://gamewikihub.com/news/foxhole-ocean-travel-67/</link><guid>https://gamewikihub.com/news/foxhole-ocean-travel-67/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 16 Sept 2026. Siege Camp outlined the return of cross-world ocean travel between the Oarbreaker Isles and Lykos Isle. The studio also described a fallback for wars where those regions are disabled and a way to preview logistics sites at the War Status Tent. Choosing a home port by its position on a flat map can hide a useful route around the edge. A shorter sea leg may still lose to an inland run if nobody can unload the cargo near its destination.</description></item>
+<item><title>Mewgenics - Mewgenics adds four languages and details console save transfers</title>
+<link>https://gamewikihub.com/news/mewgenics-language-save-transfer/</link><guid>https://gamewikihub.com/news/mewgenics-language-save-transfer/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 6 Sept 2026. With version 1.1.21239, the developers added Japanese, Korean, Russian and Simplified Chinese to the main game. They also explained how players could transfer individual save slots between Steam Cloud and the announced console versions. A household split between a PC and a console can move one campaign at a time. That leaves a practical question when two copies have progressed separately. Which one has the cats and unlocks you want to keep?</description></item>
+<item><title>Dwarf Fortress - A tavern fix stops one patron ordering from every keeper</title>
+<link>https://gamewikihub.com/news/dwarf-fortress-tavern-orders/</link><guid>https://gamewikihub.com/news/dwarf-fortress-tavern-orders/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 5 Aug 2026. Dwarf Fortress 53.16 fixed a problem that could make a patron request a drink from every tavern keeper and consume the whole round. The patch also gave keepers and customers ways to refuse another drink, depending on their personalities. An old recommendation to cut the tavern staff may have been a workaround for that specific bug. The patch removes a cause of overdrinking, though individual dwarves can still make poor decisions.</description></item>
+<item><title>Project Zomboid - Build 42 reaches stable with a break for 42.19 saves</title>
+<link>https://gamewikihub.com/news/zomboid-build-42-stable/</link><guid>https://gamewikihub.com/news/zomboid-build-42-stable/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 29 Jul 2026. Project Zomboid moved 42.20 to the stable branch with expanded crafting, animal husbandry and reworked locations across Knox Country. The Indie Stone said the added map content made saves from unstable 42.19 incompatible with 42.20. An old world labelled simply “Build 42” can be hard to identify. A backup from the testing period may come from a different map revision than a world created only a few days later on the stable release.</description></item>
+<item><title>Caves of Qud - A Qud patch puts a time limit back on torches</title>
+<link>https://gamewikihub.com/news/qud-211-50-light-sources/</link><guid>https://gamewikihub.com/news/qud-211-50-light-sources/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 4 Jul 2026. Freehold Games fixed torches that could burn indefinitely in 211.50. The same maintenance patch corrected automatic lighting and extinguishing, and resolved a problem that prevented solar cells from recharging. A long cave expedition planned around a single apparently endless torch could leave you in the dark. A solar cell that seemed useless in an older save also deserves a second look before you trade it away.</description></item>
+<item><title>Dwarf Fortress - Dwarf Fortress adds extinct animals at world creation</title>
+<link>https://gamewikihub.com/news/dwarf-fortress-extinct-animals/</link><guid>https://gamewikihub.com/news/dwarf-fortress-extinct-animals/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 25 Jun 2026. Bay 12 added a hundred extinct animals in 53.15, with an animal person counterpart for each one. Five world-generation settings control their presence, from leaving them extinct to making them domestic animals across many civilizations. Updating the game alone will not put the new species into an existing world. Starting a fresh fortress in another region of that same world will still leave you searching for creatures that were never generated.</description></item>
+<item><title>RimWorld - RimWorld takes ancient bridges off the wealth bill</title>
+<link>https://gamewikihub.com/news/rimworld-ancient-bridges/</link><guid>https://gamewikihub.com/news/rimworld-ancient-bridges/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 8 Jun 2026. Ludeon added ancient versions of bridges and heavy bridges with zero market value in 1.6.4850. This addresses a spike in starting wealth on maps where ruins extend over water. Heavy bridges also gained protection from explosions. Two river maps could previously look very different on the wealth graph before the colony had built a thing. The new valuation applies to the ancient bridge types, so it would be easy to overestimate the savings when planning your own crossing.</description></item>
+<item><title>Kenshi - Kenshi marks three million copies with Steam profile art</title>
+<link>https://gamewikihub.com/news/kenshi-community-three-million/</link><guid>https://gamewikihub.com/news/kenshi-community-three-million/</guid>
+<dc:date>2026-12-17</dc:date>
+<description>Event 26 May 2026. Lo-Fi Games celebrated passing three million sales by adding animated avatars and frames to the Steam Points Shop. The choices include the Hive Queen, Mad Cat-Lon and a frame that puts the game’s interface around your portrait. The artwork lives on your Steam profile. If you are playing Kenshi for the first time, a profile image can also give away a face you might prefer to meet in the world before reading a character biography.</description></item>
+</channel></rss>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      GameWikiHub - Strategy Wikis, Game Comparisons, and Player Recommendations
+      GameWikiHub - Game News, Strategy Wikis and Player Guides
     </title>
     <meta
       name="description"
@@ -12,11 +12,7 @@
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://gamewikihub.com/" />
-    <script>
-      document.documentElement.classList.add("layout-loading");
-      window.setTimeout(() => { if (!window.__gwhLayoutStarted) document.documentElement.classList.remove("layout-loading"); }, 12000);
-    </script>
-    <link rel="stylesheet" href="/css/style.css?v=20260604-1" />
+    <link rel="stylesheet" href="/css/style.css?v=20261217" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="icon"
@@ -36,24 +32,25 @@
     <meta property="og:url" content="https://gamewikihub.com/" />
     <script defer src="/js/layout.js?v=20260604-1"></script>
 
+    <link rel="alternate" type="application/rss+xml" title="GameWikiHub news" href="/news/feed.xml" />
     <script defer src="/js/ads.js?v=20260525-4"></script>
   </head>
   <body data-section="home">
     
-  <div class="site-loader" role="status" aria-live="polite">
-    <div class="loader-panel">
-      <div class="loader-mark">GameWikiHub</div>
-      <p class="loader-subtitle">assembling guide frame</p>
-      <div class="loader-bars" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <p class="loader-note">Loading navigation, sidebars, and guide content...</p>
-    </div>
-  </div>
-    <div data-include="/partials/header.html"></div>
+<header class="site">
+  <a class="logo" href="https://gamewikihub.com/" data-section-link="home">
+    GAMEWIKIHUB<small>fan wikis - unofficial</small>
+  </a>
+  <nav class="top" aria-label="Primary navigation">
+    <a href="/" data-section-link="home">Home</a>
+    <a href="/news/" data-section-link="news">News</a>
+    <a href="/best-survival-games-2026.html" data-section-link="best-games">Best Games</a>
+    <a href="/rimworld-vs-dwarf-fortress.html" data-section-link="comparisons">Comparisons</a>
+    <a href="/which-game-should-you-play-first.html" data-section-link="start-here">Start Here</a>
+    <a href="/about.html" data-section-link="about">About</a>
+    <a href="/contact.html" data-section-link="contact">Contact</a>
+  </nav>
+</header>
 
     <div class="layout">
       <div data-include="/partials/sidebar-left-main.html"></div>
@@ -61,16 +58,17 @@
       <main>
         <section class="hero">
           <h1>GameWikiHub</h1>
-          <p class="tagline">
-            Strategy wikis, game recommendations, and practical player advice
-            for deep indie and cult games.
-          </p>
-          <p class="sub">
-            GameWikiHub is built around decisions: what to play, what to learn
-            first, which systems matter, and what experienced players wish they
-            had known earlier.
-          </p>
+          <p class="tagline">Guides, news and tools for nine strategy and survival games.</p>
+          <div class="home-actions"><a href="/news/">Browse game news</a><a href="/which-game-should-you-play-first.html#finder">Find your next game</a></div>
         </section>
+        <!-- news:start -->
+        <section class="news-strip" aria-label="Game news">
+          <div class="strip-title"><h2>Latest news</h2><a href="/news/">All stories →</a></div>
+          <a class="short-story" href="/news/winter-sale-2026/"><span>Steam sales · <time datetime="2026-12-17">17 Dec 2026</time></span><strong>What to check before buying in the Steam Winter Sale 2026</strong></a>
+          <a class="short-story" href="/news/mewgenics-butch-jobs-shop-odds/"><span>Mewgenics · <time datetime="2026-12-14">14 Dec 2026</time></span><strong>Butch Jobs evens out shop odds across difficulties</strong></a>
+          <a class="short-story" href="/news/zomboid-42-23-generator-load/"><span>Project Zomboid · <time datetime="2026-12-14">14 Dec 2026</time></span><strong>Build 42.23 lets you cut the power to spare fridges</strong></a>
+        </section>
+        <!-- news:end -->
 
         <h2 class="section-title">Player Decision Guides</h2>
         <section
@@ -251,7 +249,7 @@
             <span class="icon">⛏️</span>
             <h3>Dwarf Fortress</h3>
             <p class="desc">
-              The ultimate fortress management archive - world generation,
+              A fortress management guide - world generation,
               dwarves, industries, military, megaprojects, moods, combat,
               caverns, creatures, modding, and emergent storytelling for the
               legendary colony simulation.
@@ -307,28 +305,9 @@
             </div>
           </a>
 
-          <!-- ============================================
-             To add a new wiki, copy the .game-card block
-             above and update the href, icon, name, desc,
-             and tags. Replace the .coming card below with
-             the new one (or remove .coming entirely once
-             every slot is real).
-             ============================================ -->
-          <div class="game-card coming">
-            <span class="arrow">+</span>
-            <span class="icon">🎮</span>
-            <h3>More wikis coming</h3>
-            <p class="desc">
-              Got a small or weird game you want a clean reference for? Suggest
-              it through the contact page and it might be next.
-            </p>
-            <div class="meta">
-              <span class="tag">Coming soon</span>
-            </div>
-          </div>
         </section>
         <div class="promo-frame promo-banner">
-          <span class="promo-label">Advertisement</span>
+          <span class="promo-label">Advertisements</span>
           <ins
             class="adsbygoogle"
             style="display: inline-block; width: 728px; height: 90px"
@@ -340,13 +319,11 @@
         <section class="about-strip">
           <h2>What is GameWikiHub?</h2>
           <p>
-            GameWikiHub is a small, independent network of fan-made wikis for
-            games that don't already have a clean, modern reference. Each wiki
-            is a static site focused on the things players actually look up -
-            stats, builds, encounter notes, and patch changes - without the
-            clutter, pop-ups, and autoplay videos that plague larger wiki
-            platforms. None of the wikis hosted here are affiliated with,
-            endorsed by, or sponsored by the games' developers or publishers.
+            GameWikiHub is an independent fan project. Browse game-specific guides, check
+            <a href="/news/">developer announcements and our analysis</a>, or use
+            <a href="/which-game-should-you-play-first.html#finder">the game finder</a>
+            to choose a starting point. We have no affiliation with the developers
+            or storefronts we cover. <a href="/about.html#news-policy">How we work</a>.
           </p>
         </section>
       </main>

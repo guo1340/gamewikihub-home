@@ -1,0 +1,9 @@
+/.git
+/.wrangler
+/editorial
+/README.md
+/01-gamewikihub-main-site.md
+/wrangler.jsonc
+/.gitignore
+/.dev.vars*
+/.env*

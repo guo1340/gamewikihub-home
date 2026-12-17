@@ -8,12 +8,8 @@
       name="description"
       content="About GameWikiHub - a small network of unofficial, community-built fan wikis for indie and cult games."
     />
-    <link rel="canonical" href="https://gamewikihub.com/about.html" />
-    <script>
-      document.documentElement.classList.add("layout-loading");
-      window.setTimeout(() => { if (!window.__gwhLayoutStarted) document.documentElement.classList.remove("layout-loading"); }, 12000);
-    </script>
-    <link rel="stylesheet" href="/css/style.css?v=20260604-1" />
+    <link rel="canonical" href="https://gamewikihub.com/about" />
+    <link rel="stylesheet" href="/css/style.css?v=20261217" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="icon"
@@ -25,20 +21,20 @@
   </head>
   <body data-section="about">
     
-  <div class="site-loader" role="status" aria-live="polite">
-    <div class="loader-panel">
-      <div class="loader-mark">GameWikiHub</div>
-      <p class="loader-subtitle">assembling guide frame</p>
-      <div class="loader-bars" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <p class="loader-note">Loading navigation, sidebars, and guide content...</p>
-    </div>
-  </div>
-    <div data-include="/partials/header.html"></div>
+<header class="site">
+  <a class="logo" href="https://gamewikihub.com/" data-section-link="home">
+    GAMEWIKIHUB<small>fan wikis - unofficial</small>
+  </a>
+  <nav class="top" aria-label="Primary navigation">
+    <a href="/" data-section-link="home">Home</a>
+    <a href="/news/" data-section-link="news">News</a>
+    <a href="/best-survival-games-2026.html" data-section-link="best-games">Best Games</a>
+    <a href="/rimworld-vs-dwarf-fortress.html" data-section-link="comparisons">Comparisons</a>
+    <a href="/which-game-should-you-play-first.html" data-section-link="start-here">Start Here</a>
+    <a href="/about.html" data-section-link="about">About</a>
+    <a href="/contact.html" data-section-link="contact">Contact</a>
+  </nav>
+</header>
 
     <div class="layout page-layout">
       <div data-include="/partials/sidebar-left-main.html"></div>
@@ -85,7 +81,7 @@
 
         <h3>Advertising</h3>
         <p>
-          GameWikiHub displays advertising to help cover hosting, domain,
+          GameWikiHub may display advertising to help cover hosting, domain,
           maintenance, and content-production costs. Ads are placed in a way that
           should not block or disrupt core wiki content.
         </p>
@@ -97,7 +93,11 @@
           most likely to be picked up if the game has an active player base, no
           good existing wiki, and mechanics worth documenting.
         </p>
-      </article>
+        <h2 id="news-policy">How we cover game news</h2>
+        <p>We write independent summaries and practical advice from linked developer posts and store announcements. We use AI to help monitor sources, draft stories and check the site. We distinguish developer reports from our recommendations and label original tests when we run them.</p>
+        <p>The event date tells you when something happened or a sale was scheduled to begin. The publication date records when our coverage first appeared. Our launch archive includes earlier events. We mark substantive corrections with an updated date.</p>
+        <p>Sale calendars show scheduled windows. A listed price is a regional snapshot, and the store determines what you pay. We have no affiliation with Valve or the game studios. <a href="/contact.html">Send a correction</a> with the story link, game version and supporting evidence.</p>
+        </article>
     </main>
 
       <div data-include="/partials/sidebar-right-featured.html"></div>

@@ -756,6 +756,34 @@ aside .promo-frame {
   padding: 8px;
 }
 
+/* No reserved ad space on local previews, articles or unfilled placements. */
+.ads-disabled .promo-frame, .promo-frame:has(ins[data-ad-status="unfilled"]) { display:none }
+.promo-frame { max-height:none }
+.layout main { min-width:0; width:100% }
+.home-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:22px }
+.home-actions a { background:#242535; border:1px solid #545062; border-radius:8px; color:#fff; padding:10px 16px; font-weight:640 }
+.home-actions a:first-child { background:#ffbf56; color:#211720; border-color:#ffbf56 }
+.news-strip { margin-bottom:32px }
+.strip-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px }
+.strip-title h2 { margin:0; font-size:22px }
+.short-story { display:grid; align-items:baseline; grid-template-columns: minmax(210px,32%) 1fr; gap:12px; padding:15px 0; border-top:1px solid var(--border); color:var(--text) }
+.short-story:hover { color:#ffbf56 }
+.short-story span { color:var(--accent); font-size:13px; font-weight:600 }
+.short-story time { color:#b8c1d1; font-weight:400; white-space:nowrap }
+#news-policy,#finder { scroll-margin-top:140px }
+#finder { padding:18px; margin:24px 0; border:1px solid #3d4354; background:#10121b; border-radius:12px }
+#finder h2 { margin-top:0 }
+.choices { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)) }
+.choices label,#finder small { color:#b6becf }
+.choices select { font:inherit; display:block; width:100%; margin-top:5px; border:1px solid #46516a; background:var(--bg-3); color:var(--text); border-radius:6px; padding:9px }
+#results a { color:#ffbf56; font-weight:700 }
+@media(max-width:1000px){
+  .short-story { grid-template-columns:1fr; gap:4px }
+  header.site { position:static; flex-wrap:wrap; gap:8px }
+  nav.top { margin-left:0 }
+  .games { grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)) }
+}
+
 @media (max-width: 1100px) {
 
   .layout,

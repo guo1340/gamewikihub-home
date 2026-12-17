@@ -8,17 +8,20 @@
   const clean = text => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const groups = Array.from(document.querySelectorAll("#guide-list article"), card => {
     const game = clean(card.querySelector("h3").textContent + " " + card.dataset.alias);
-    const links = Array.from(card.querySelectorAll("li"), item => ({
-      item,
-      tool: !!item.querySelector(".tool-kind"),
-      words: clean([game, item.querySelector("a").lastChild.textContent,
-        item.querySelector(".tool-kind")?.textContent || "", item.dataset.keywords].join(" "))
-    }));
+    const links = Array.from(card.querySelectorAll("li"), item => {
+      const kind = item.querySelector(".tool-kind")?.textContent;
+      return {
+        item,
+        tool: !!kind,
+        words: clean([game, item.querySelector("a").lastChild.textContent,
+          kind ? kind + " tools" : "", item.dataset.keywords].join(" "))
+      };
+    });
     return { card, links };
   });
 
   function update() {
-    const words = clean(query.value).split(" ").filter(Boolean);
+    const words = clean(query.value).replace(/\b(calculator|planner)s\b/g, "$1").split(" ").filter(Boolean);
     const onlyTools = tools.getAttribute("aria-pressed") === "true";
     let results = 0, games = 0;
     for (const {card, links} of groups) {

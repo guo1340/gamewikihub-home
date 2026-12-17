@@ -165,7 +165,7 @@ const strip=`<!-- news:start -->
         </section>
         <!-- news:end -->`;
 outputs.set("index.html",home.replace(zone,()=>strip));
-const basePages = {"":lastEdit,"best-survival-games-2026":"2026-06-03","rimworld-vs-dwarf-fortress":"2026-06-03","which-game-should-you-play-first":"2026-12-17",about:"2026-12-17",contact:"2026-06-03","privacy-policy":"2026-06-03","news/":lastEdit};
+const basePages = {"":lastEdit,"best-survival-games-2026":"2026-06-03","rimworld-vs-dwarf-fortress":"2026-06-03","which-game-should-you-play-first":"2026-12-17",about:"2026-12-17",contact:"2026-12-17","privacy-policy":"2026-06-03","news/":lastEdit};
 const paths = [...Object.entries(basePages), ...news.map(n=>[url(n).slice(1),n.modified||n.published])];
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

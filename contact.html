@@ -6,17 +6,13 @@
     <title>Contact - GameWikiHub</title>
     <meta
       name="description"
-      content="Contact GameWikiHub - report incorrect wiki information, request removals, suggest new wikis, or ask questions."
+      content="Report a GameWikiHub guide error with the page link, game build and expected result. Send calculator examples, removal requests or wiki suggestions."
     />
     <link rel="canonical" href="https://gamewikihub.com/contact" />
     <meta property="og:url" content="https://gamewikihub.com/contact" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Contact - GameWikiHub" />
-    <meta property="og:description" content="Contact GameWikiHub - report incorrect wiki information, request removals, suggest new wikis, or ask questions." />
-    <script>
-      document.documentElement.classList.add("layout-loading");
-      window.setTimeout(() => { if (!window.__gwhLayoutStarted) document.documentElement.classList.remove("layout-loading"); }, 12000);
-    </script>
+    <meta property="og:description" content="Report a GameWikiHub guide error with the page link, game build and expected result. Send calculator examples, removal requests or wiki suggestions." />
     <link rel="stylesheet" href="/css/style.css?v=20261217" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
@@ -28,21 +24,20 @@
     <script defer src="/js/ads.js?v=20260525-4"></script>
   </head>
   <body data-section="contact">
-    
-  <div class="site-loader" role="status" aria-live="polite">
-    <div class="loader-panel">
-      <div class="loader-mark">GameWikiHub</div>
-      <p class="loader-subtitle">assembling guide frame</p>
-      <div class="loader-bars" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <p class="loader-note">Loading navigation, sidebars, and guide content...</p>
-    </div>
-  </div>
-    <div data-include="/partials/header.html"></div>
+<header class="site">
+  <a class="logo" href="https://gamewikihub.com/" data-section-link="home">
+    GAMEWIKIHUB<small>fan wikis - unofficial</small>
+  </a>
+  <nav class="top" aria-label="Primary navigation">
+    <a href="/" data-section-link="home">Home</a>
+    <a href="/news/" data-section-link="news">News</a>
+    <a href="/best-survival-games-2026" data-section-link="best-games">Best Games</a>
+    <a href="/rimworld-vs-dwarf-fortress" data-section-link="comparisons">Comparisons</a>
+    <a href="/which-game-should-you-play-first" data-section-link="start-here">Start Here</a>
+    <a href="/about" data-section-link="about">About</a>
+    <a href="/contact" data-section-link="contact">Contact</a>
+  </nav>
+</header>
 
     <div class="layout page-layout">
       <div data-include="/partials/sidebar-left-main.html"></div>
@@ -53,24 +48,29 @@
         <div class="breadcrumb">Home / Contact</div>
 
         <p>
-          Use this page to report incorrect wiki information, request removals,
-          suggest a new wiki, or ask questions about GameWikiHub.
+          Email <a href="mailto:contact@gamewikihub.com">contact@gamewikihub.com</a> with a correction,
+          a question about the site or a removal request.
         </p>
-
-        <h3>Email</h3>
+        <h2 id="corrections">Report a guide error</h2>
         <p>
-          <a href="mailto:contact@gamewikihub.com">contact@gamewikihub.com</a>
+          <a href="mailto:contact@gamewikihub.com?subject=Guide%20correction&amp;body=Page%20URL%3A%20%0D%0AGame%20and%20build%3A%20%0D%0ASettings%20or%20mods%3A%20%0D%0AGuide%20says%3A%20%0D%0AObserved%20result%3A%20%0D%0ASource%20or%20steps%3A%20">Open a correction draft</a>
+          in your email app or copy these details into a message.
         </p>
-
-        <h3>What to include</h3>
         <ul>
-          <li>Which wiki and which page or entry you are referring to.</li>
-          <li>What information is wrong, missing, or outdated.</li>
-          <li>A source, screenshot, patch note, or clear explanation when available.</li>
-          <li>For new-wiki suggestions: the game name, where it lives (Steam, itch.io, etc.), and why a wiki would help.</li>
+          <li>Paste the page link and the sentence or table entry you want us to check.</li>
+          <li>Give the game version, platform and any mods or settings that could affect the result.</li>
+          <li>Describe what happened and how to reproduce it. A patch note or a cropped screenshot can help. Remove personal details before sharing.</li>
         </ul>
+        <h2>Flag a calculator result</h2>
+        <p>
+          Include the inputs with their units, the displayed result and what you expected.
+          For a trip planner, say whether your distance covers one leg or the whole journey.
+          See <a href="/about#guide-policy">how we check examples</a>.
+        </p>
+        <h2>Suggest a game</h2>
+        <p>Send a link to the game's official page and one question you had trouble answering while playing.</p>
 
-        <h3>Removal and copyright requests</h3>
+        <h2>Removal and copyright requests</h2>
         <p>
           If you are a rights holder and believe content on a GameWikiHub wiki
           infringes on your rights, email the address above with the page URL,
@@ -78,12 +78,11 @@
           will review and respond.
         </p>
 
-        <h3>Unofficial site notice</h3>
+        <h2>Unofficial site notice</h2>
         <p>
           GameWikiHub is an unofficial fan project. For official support,
           purchasing issues, bug reports, or account problems with a game itself,
-          contact the official game developer or platform support channel -
-          we cannot help with those.
+          contact the official game developer or platform support channel.
         </p>
       </article>
     </main>

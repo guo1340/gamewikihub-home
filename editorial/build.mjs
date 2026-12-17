@@ -106,7 +106,7 @@ ${timing(n)}
 <h2>${n.kind==="Sale"||n.kind==="Deal"?"Before buying":"What to try"}</h2><p>${esc(n.action)}</p>
 <a class="guide-link" href="${esc(guide(n))}">${esc(n.guideLabel)} →</a>
 <footer>Source · <a href="${esc(n.source)}">${esc(n.sourceName)} ↗</a>${n.additionalSource?` · <a href="${esc(n.additionalSource)}">Follow-up ↗</a>`:""}<br>
-GameWikiHub · <a href="/about.html#news-policy">Editorial policy</a> · <a href="mailto:contact@gamewikihub.com?subject=${encodeURIComponent("Correction for "+n.slug)}">Report a correction</a></footer>
+GameWikiHub · <a href="/about#news-policy">Editorial policy</a> · <a href="mailto:contact@gamewikihub.com?subject=${encodeURIComponent("Correction for "+n.slug)}">Report a correction</a></footer>
 </article><section class="more"><h2>More game news</h2>${news.filter(x=>x!==n).sort((a,b)=>Number(b.game===n.game)-Number(a.game===n.game)).slice(0,3).map(compact).join("")}</section>`;
   return page(n.title,n.summary,url(n),body,{"@type":"NewsArticle",headline:n.title,description:n.summary,author:org,publisher:org,datePublished:n.published,dateModified:n.modified||n.published,mainEntityOfPage:origin+url(n),citation:[n.source,n.additionalSource].filter(Boolean),articleBody:[n.summary,n.impact,n.action].join("\n\n")});
 }
@@ -136,7 +136,7 @@ const content = `<section class="mast">
 ${news.map(row).join("\n")}
 <p id="empty" hidden>No stories match. <button type="button">Clear filters</button></p>
 </section>
-<div class="notice">Independent reporting and analysis · <a href="/about.html#news-policy">How we cover news and sales</a></div>`;
+<div class="notice">Independent reporting and analysis · <a href="/about#news-policy">How we cover news and sales</a></div>`;
 outputs.set("news/index.html",page("Game news, updates and sales","Follow release notes, practical guides and sale dates for nine strategy and survival games.","/news/",content,
   {"@type":"CollectionPage",name:"Game news",url:origin+"/news/",dateModified:lastEdit,mainEntity:{"@type":"ItemList",itemListElement:news.map((n,i)=>({"@type":"ListItem",position:i+1,name:n.title,url:origin+url(n)}))}}));
 for(const n of news) outputs.set(url(n).slice(1)+"index.html",story(n));

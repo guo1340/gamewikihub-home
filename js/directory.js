@@ -6,10 +6,56 @@
   const tools = document.getElementById("guide-tools");
   const status = document.getElementById("guide-status");
   const clean = text => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  function addCopyButton(item, link) {
+    const name = link.lastChild.textContent.trim();
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-tool";
+    button.textContent = "Copy link";
+    button.setAttribute("aria-label", "Copy link to " + name);
+    const message = document.createElement("span");
+    message.className = "copy-message";
+    message.setAttribute("role", "status");
+    item.classList.add("tool-row");
+    item.append(button, message);
+    let manual, timer, pending = false;
+    button.addEventListener("click", async () => {
+      if (pending) return;
+      pending = true;
+      clearTimeout(timer);
+      button.textContent = "Copy link";
+      message.textContent = "";
+      manual?.remove();
+      try {
+        await navigator.clipboard.writeText(link.href);
+        button.textContent = "Copied!";
+        message.textContent = "Link copied.";
+        timer = setTimeout(() => {
+          button.textContent = "Copy link";
+          message.textContent = "";
+        }, 2500);
+      } catch {
+        message.textContent = "Copy this link manually";
+        manual = document.createElement("input");
+        manual.readOnly = true;
+        manual.value = link.href;
+        manual.setAttribute("aria-label", "Copy this link manually for " + name);
+        manual.addEventListener("click", () => manual.select());
+        item.append(manual);
+        if (document.activeElement === button || document.activeElement === document.body) {
+          manual.focus();
+          manual.select();
+        }
+      } finally {
+        pending = false;
+      }
+    });
+  }
   const groups = Array.from(document.querySelectorAll("#guide-list article"), card => {
     const game = clean(card.querySelector("h3").textContent + " " + card.dataset.alias);
     const links = Array.from(card.querySelectorAll("li"), item => {
       const kind = item.querySelector(".tool-kind")?.textContent;
+      if (kind) addCopyButton(item, item.querySelector("a"));
       return {
         item,
         tool: !!kind,

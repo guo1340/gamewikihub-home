@@ -33,6 +33,15 @@
 #guide-list .desc { color: #b6becf; }
 #guide-list ul { padding: 0; margin: auto 0 0; list-style: none; }
 #guide-list li { border-top: 1px solid var(--border); }
+#guide-list .tool-row:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 8px; overflow-wrap: anywhere; }
+.tool-row :is(button, input) { border: 1px solid #65748a; color: var(--text); background: var(--bg); border-radius: 7px; padding: 6px; min-height: 44px; font: inherit; }
+.tool-row .copy-tool { font-size: 13px; min-width: 6em; cursor: pointer; }
+.tool-row .copy-tool:hover { border-color: var(--accent); }
+.tool-row :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool-row input, .copy-message { grid-column: 1 / -1; min-width: 0; }
+.tool-row input { font-size: 16px; margin-bottom: 8px; }
+.copy-message { font-size: 14px; color: var(--link); }
+.copy-message:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #guide-list li a { display: block; padding: 11px 0; min-height: 44px; font-size: 14px; font-weight: 550; }
 .tool-kind { color: #ffc56a; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
 @media (max-width: 530px) {

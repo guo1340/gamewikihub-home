@@ -2,6 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
 <title>GameWikiHub news</title><link>https://gamewikihub.com/news/</link><description>Independent updates for strategy and survival players.</description>
 <atom:link href="https://gamewikihub.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Dwarf Fortress - Dwarf Fortress 53.18 steers work orders toward shorter queues</title>
+<link>https://gamewikihub.com/news/dwarf-fortress-53-18-work-orders/</link><guid>https://gamewikihub.com/news/dwarf-fortress-53-18-work-orders/</guid>
+<dc:date>2026-12-18</dc:date>
+<description>Event 17 Dec 2026. Dwarf Fortress now favors workshops with fewer tasks when assigning work orders. If your new workshop sits idle, check whether the order can start before you build another one. Suppose two workshops can do the job. One has a single task left and the other has three. The new preference favors the first workshop, but a single long job could still outlast three short ones. The release notes give no tie-break rule for equal queues.</description></item>
+<item><title>Steam sales - Is the Project Zomboid 4-Pack worth it for three friends?</title>
+<link>https://gamewikihub.com/news/project-zomboid-four-pack-three-players/</link><guid>https://gamewikihub.com/news/project-zomboid-four-pack-three-players/</guid>
+<dc:date>2026-12-18</dc:date>
+<description>Event 17 Dec 2026. We compared the US and mainland China Steam listings during the 2026 Winter Sale. For three new players, the cheaper way to buy Project Zomboid depended on which store they used. On December 18, three US copies at $16.74 each came to $50.22, two cents less than the $50.24 pack. In mainland China, three at ¥62.31 came to ¥186.93. The ¥170.85 pack saved ¥16.08 even with one copy unused. With a fourth player, the pack saved $16.72 in the US or ¥78.39 in mainland China.</description></item>
+<item><title>Caves of Qud - Caves of Qud’s Diaspora adds playable Spiders and Psionic Hands</title>
+<link>https://gamewikihub.com/news/qud-diaspora-spiders-psionic-hands/</link><guid>https://gamewikihub.com/news/qud-diaspora-spiders-psionic-hands/</guid>
+<dc:date>2026-12-18</dc:date>
+<description>Event 17 Dec 2026. The first feature patch for the Early Access expansion adds playable Spiders. It also cuts Psionic Hand to 3 mutation points and introduces a separate 4-point option called Psionic Hands. The extra point buys a pair only if you have at least two Floating Nearby slots. The two mutations exclude each other. If you’re planning a plant character instead, budget 5 points for Explosive Berries after this patch.</description></item>
 <item><title>Steam sales - What to check before buying in the Steam Winter Sale 2026</title>
 <link>https://gamewikihub.com/news/winter-sale-2026/</link><guid>https://gamewikihub.com/news/winter-sale-2026/</guid>
 <dc:date>2026-12-17</dc:date>

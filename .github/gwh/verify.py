@@ -2,7 +2,30 @@
 import sys,time,re
 from concurrent.futures import ThreadPoolExecutor
 sys.dont_write_bytecode=True
-from apply import guard,git,read,fetch,canonical,need,cli,NEWS_FILES,site_for
+from apply import guard,git,read,fetch,canonical,need,cli,NEWS_FILES,digest
+
+# Known public Cloudflare challenge and beacon fingerprints from the accuracy
+# workflow. Only normalize ephemeral IDs in the exact injected script pair.
+TAGS={"fb1176432fc11a9c302660a6adf38aa4aa81a03714b490ea8876efc221147953",
+      "07c6a9acaef4b988053ac6815739c63769819f3b04075c4529271c6e7638daee"}
+
+def matches(local,live):
+    if local==live:return True
+    prefix,closing,tail=local.rpartition("</body>")
+    if not closing or not prefix or not live.startswith(prefix) or not live.endswith(closing+tail):return False
+    inserted=live[len(prefix):-len(closing+tail)]
+    tags=re.findall(r'<script(?: [^>]*)?>.*?</script>',inserted,re.S)
+    if len(tags)!=2 or inserted not in (tags[0]+'\n'+tags[1],tags[0]+tags[1]+'\n'):return False
+    hashes=set()
+    count=0
+    for tag in tags:
+        m=re.search(r"window\.__CF\$cv\$params=\{r:'([a-f0-9]{16})',t:'[0-9A-Za-z+/]{14}=='\}",tag)
+        if m:
+            if tag.count(m[1])!=2 or '?ray='+m[1] not in tag:return False
+            tag=tag.replace(m[0],'window.__CF$cv$params={}').replace(m[1],'<ID>')
+            count+=1
+        hashes.add(digest(tag))
+    return hashes==TAGS and count==1
 
 def verify(job):
     origin=guard(job)
@@ -24,7 +47,7 @@ def verify(job):
         try:
             body=fetch(url)
             if name.endswith(".html"):canonical(body,url)
-            return body==read(name)
+            return matches(read(name),body) if name.endswith('.html') else body==read(name)
         except Exception:
             return False
     pending=sorted(files)

@@ -10,7 +10,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def request(url,bearer,body=None):
     req=urllib.request.Request(url,data=None if body is None else json.dumps(body).encode(),headers={
-      "Authorization":"Bearer "+bearer,"Content-Type":"application/json"})
+      "Authorization":"Bearer "+bearer,"Content-Type":"application/json","User-Agent":"GameWikiHub-Publisher/1.0"})
     with urllib.request.build_opener(NoRedirect).open(req,timeout=35) as res:
         if res.status!=200 or res.geturl()!=url: raise ValueError()
         return json.loads(res.read(100_000))
@@ -18,8 +18,12 @@ def request(url,bearer,body=None):
 def api(op,**extra):
     endpoint=os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
     if not endpoint.startswith("https://"): raise ValueError()
-    token=request(endpoint+("&" if "?" in endpoint else "?")+urlencode({"audience":AUD}),
-                  os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"])["value"]
+    try:
+        token=request(endpoint+("&" if "?" in endpoint else "?")+urlencode({"audience":AUD}),
+                      os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"])["value"]
+    except Exception as exc:
+        print("::error::GitHub identity request failed "+type(exc).__name__)
+        raise
     return request(URL,token,dict(op=op,**extra))
 
 def main():
@@ -49,4 +53,7 @@ def main():
 if __name__=="__main__":
     try:main()
     except Exception as exc:
+        stage=getattr(exc,"headers",{}).get("X-Check","handshake")
+        if not re.fullmatch("[a-zA-Z_]{1,70}",stage):stage="check"
+        print("::error::Publisher "+stage+" "+type(exc).__name__+" "+str(getattr(exc,"code","")))
         sys.exit("Publication handshake failed: "+type(exc).__name__+ " "+str(getattr(exc,"code","")))

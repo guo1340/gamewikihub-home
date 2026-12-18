@@ -1,0 +1,70 @@
+name: GameWikiHub verified publishing
+on:
+  schedule:
+    - cron: '37 1,5,10 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gwh-publish.yml'
+      - '.github/gwh/**'
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: gwh-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'guo1340/gamewikihub-home' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the exact public revision
+        run: |
+          git init -q -b main
+          git remote add origin https://github.com/guo1340/gamewikihub-home.git
+          git fetch --quiet --depth=2 origin refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout -q -b main FETCH_HEAD
+      - name: Authenticate the runner and check the queue
+        id: queue
+        run: python3 .github/gwh/client.py take
+      - name: Confirm build environment
+        if: steps.queue.outputs.mode == 'test' || steps.queue.outputs.mode == 'build'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gwh-env"
+          "$RUNNER_TEMP/gwh-env/bin/python" -m pip install --quiet --disable-pip-version-check playwright==1.61.0
+          "$RUNNER_TEMP/gwh-env/bin/python" -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(executable_path="/usr/bin/google-chrome"); b.close(); p.stop()'
+          node --version
+          git diff --exit-code
+      - name: Check initial build
+        if: steps.queue.outputs.mode == 'test'
+        run: python3 editorial/verify.py
+      - name: Recheck evidence, build, links, desktop and mobile
+        if: steps.queue.outputs.mode == 'build'
+        run: |
+          "$RUNNER_TEMP/gwh-env/bin/python" .github/gwh/apply.py "$RUNNER_TEMP/item.json"
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Publish reviewed GameWikiHub update'
+      - name: Push only if the default branch still matches
+        if: steps.queue.outputs.mode == 'build'
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          token="$(printf '%s' "x-access-token:$PUBLISH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$token"
+          touch "$RUNNER_TEMP/push-attempt"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $token" push origin HEAD:refs/heads/main
+      - name: Verify public delivery
+        if: steps.queue.outputs.mode == 'build'
+        run: python3 .github/gwh/verify.py "$RUNNER_TEMP/item.json"
+      - name: Record result privately
+        if: always() && steps.queue.outcome == 'success'
+        env:
+          PASSED: ${{ job.status }}
+        run: python3 .github/gwh/client.py finish

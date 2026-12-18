@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GameWikiHub | Game Guides, Calculators and Survival Wikis</title>
+    <title>Game Calculators, Planners and Survival Guides | GameWikiHub</title>
     <meta
       name="description"
-      content="Find guides and tools for nine games. Plan winter food in RimWorld, estimate generator runtime in Project Zomboid or calculate steel for Dwarf Fortress."
+      content="Browse 11 game tools. Size RimWorld crop fields, estimate Project Zomboid generator runtime, plan Kenshi production and compare Starsector trade profits."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://gamewikihub.com/" />
     <link rel="stylesheet" href="/css/style.css?v=20261217" />
-    <link rel="stylesheet" href="/css/directory.css?v=20261218" />
+    <link rel="stylesheet" href="/css/directory.css?v=20261218b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="icon"
@@ -22,14 +22,14 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="GameWikiHub | Game Guides, Calculators and Survival Wikis"
+      content="Game Calculators, Planners and Survival Guides | GameWikiHub"
     />
     <meta
       property="og:description"
-      content="Find guides and tools for nine games. Plan winter food in RimWorld, estimate generator runtime in Project Zomboid or calculate steel for Dwarf Fortress."
+      content="Browse 11 game tools. Size RimWorld crop fields, estimate Project Zomboid generator runtime, plan Kenshi production and compare Starsector trade profits."
     />
     <meta property="og:url" content="https://gamewikihub.com/" />
-    <script defer src="/js/directory.js?v=20261218"></script>
+    <script defer src="/js/directory.js?v=20261218b"></script>
     <script defer src="/js/layout.js?v=20260604-1"></script>
 
     <link rel="alternate" type="application/rss+xml" title="GameWikiHub news" href="/news/feed.xml" />
@@ -59,7 +59,12 @@
         <section class="hero">
           <h1>GameWikiHub</h1>
           <p class="tagline">Guides, news and tools for nine strategy and survival games.</p>
-          <div class="home-actions"><a href="#guides">Find a guide</a><a href="#haul">Compare hauling routes</a><a href="/news/">Game news</a><a href="/which-game-should-you-play-first#finder">Find your next game</a></div>
+          <div class="home-actions">
+            <a href="#tools">Browse 11 game tools</a>
+            <a href="#guides">Find a guide</a>
+            <a href="#haul">Compare hauling routes</a>
+            <a href="/which-game-should-you-play-first#finder">Find your next game</a>
+          </div>
         </section>
         <!-- news:start -->
         <section class="news-strip" aria-label="Game news">
@@ -71,7 +76,8 @@
         <!-- news:end -->
 
         <section id="guides" aria-labelledby="guide-title">
-          <h2 id="guide-title" class="section-title">Guides and calculators</h2>
+          <h2 id="guide-title" class="section-title"><span id="tools">Guides and calculators</span></h2>
+          <noscript><p>Interactive calculations need JavaScript. You can still read the guides and worked examples. <a href="#guides">Show all guides</a></p></noscript>
           <div id="guide-filter" role="search" aria-label="Guide directory" hidden>
             <label for="guide-query">Search by game or task</label>
             <div class="guide-controls">

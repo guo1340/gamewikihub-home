@@ -1,4 +1,8 @@
-#guides { scroll-margin-top: 90px; }
+#guides, #tools { scroll-margin-top: 90px; }
+/* Native fragment navigation also works when scripts are unavailable. */
+#guides:has(#tools:target) #guide-filter[hidden] ~ #guide-list :is(article, li):not(:has(.tool-kind)) {
+  display: none;
+}
 #guides [hidden] { display: none; }
 #guide-filter { margin: 0 0 14px; }
 #guide-filter label { display: block; margin-bottom: 7px; font-weight: 600; }
@@ -34,7 +38,7 @@
 @media (max-width: 530px) {
   .guide-controls input { flex-basis: 100%; }
   .guide-controls button { flex: 1; }
-  #guides { scroll-margin-top: 10px; }
+  #guides, #tools { scroll-margin-top: 10px; }
 }
 
 #haul { scroll-margin-top: 90px; margin-block: 2rem; overflow-wrap: anywhere; }

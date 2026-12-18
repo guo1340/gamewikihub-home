@@ -40,20 +40,37 @@
       : "No matches. Clear the filters or try a game name.";
   }
 
+  function selectTools(pressed) {
+    if (!pressed && location.hash === "#tools") {
+      history.replaceState(history.state, "", "#guides");
+    }
+    tools.setAttribute("aria-pressed", String(pressed));
+    update();
+  }
+  function followShortcut() {
+    query.value = "";
+    selectTools(location.hash === "#tools");
+  }
+  window.addEventListener("hashchange", followShortcut);
+  // Repeated clicks on the current fragment do not fire hashchange.
+  document.querySelectorAll('.home-actions a[href="#tools"], .home-actions a[href="#guides"]').forEach(link => {
+    link.addEventListener("click", event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
+          location.hash === link.hash) followShortcut();
+    });
+  });
   query.addEventListener("input", update);
   tools.addEventListener("click", () => {
-    tools.setAttribute("aria-pressed", String(tools.getAttribute("aria-pressed") !== "true"));
-    update();
+    selectTools(tools.getAttribute("aria-pressed") !== "true");
   });
   document.getElementById("guide-clear").addEventListener("click", () => {
     query.value = "";
-    tools.setAttribute("aria-pressed", "false");
-    update();
+    selectTools(false);
     query.focus();
   });
   window.addEventListener("pageshow", update);
   filter.hidden = false;
-  update();
+  followShortcut();
 })();
 
 // Compare sequential trips. Integer bounds keep totals within safe precision.

@@ -11,7 +11,7 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://gamewikihub.com/" />
     <link rel="stylesheet" href="/css/style.css?v=20261217" />
-    <link rel="stylesheet" href="/css/directory.css?v=20261218c" />
+    <link rel="stylesheet" href="/css/directory.css?v=20261218d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="icon"
@@ -29,7 +29,8 @@
       content="Browse 11 game tools. Size RimWorld crop fields, estimate Project Zomboid generator runtime, plan Kenshi production and compare Starsector trade profits."
     />
     <meta property="og:url" content="https://gamewikihub.com/" />
-    <script defer src="/js/directory.js?v=20261218c"></script>
+    <script defer src="/js/privacy-controls.js"></script>
+    <script defer src="/js/directory.js?v=20261218d"></script>
     <script defer src="/js/layout.js?v=20260604-1"></script>
 
     <link rel="alternate" type="application/rss+xml" title="GameWikiHub news" href="/news/feed.xml" />
@@ -176,7 +177,7 @@
           </div>
         </section>
         <section id="haul" aria-labelledby="haul-title">
-          <h2 class="section-title" id="haul-title">Hauling calculator</h2>
+          <h2 class="section-title" id="haul-title">Hauling calculator for trip counts and travel time</h2>
           <p>Will a bigger load save time on a slower route? Count identical units such as crates or stacks. Time one delivery from loading to unloading, then time the empty trip back. Use whole minutes for both routes.</p>
           <div id="haul-controls" hidden>
             <label>Units to move<input type="number" min="1" max="1000000" required value="45"></label>
@@ -199,9 +200,15 @@
             <label><input type="checkbox"> Return after the last delivery</label>
             <p role="status" id="haul-result"></p>
             <button type="button">Reset example</button>
+            <label id="haul-share">Copy this comparison link
+              <input type="text" readonly aria-describedby="haul-help">
+            </label>
+            <small id="haul-help">Select and copy the link to share both routes, the load and the final return setting. Opening it restores those inputs with JavaScript.</small>
           </div>
           <h3>When the bigger load wins</h3>
           <p>For 45 crates, carrying 10 at a time takes five deliveries. At 6 minutes out and 4 back, that takes 46 minutes with four returns. Carrying 15 at a time takes three deliveries. At 9 minutes out and 5 back, that takes 37 minutes. Add one more crate and the second route needs another trip, bringing it to 51 minutes. The faster choice switches to A.</p>
+          <h3>How much extra cargo fits without another trip?</h3>
+          <p>Multiply each route’s trip count by its capacity and subtract the cargo already planned. At 45 crates, A has room for five more and B has none. At 46 crates, A has room for four more and B has room for 14. You can increase that second shipment to 50 crates without changing either travel time.</p>
           <p>Divide units by capacity and round up. Multiply trips by delivery time, then add each return. This example assumes one carrier, constant times even for a partial load, and no extra queueing. Replace the example numbers with your own measurements.</p>
           <p>Plan the cargo in <a href="https://foxhole.gamewikihub.com/logistics/scrap-to-frontline/">Foxhole</a>, compare <a href="https://kenshi.gamewikihub.com/base-building/best-base-locations/">Kenshi base sites</a> or check <a href="https://starsector.gamewikihub.com/beginner-guides/supply-fuel-basics/">Starsector fuel for the return trip</a>.</p>
         </section>
@@ -253,6 +260,11 @@
             <a href="/which-game-should-you-play-first#finder">the game finder</a>
             to choose a starting point. Follow updates in the <a href="/news/feed.xml">news RSS feed</a>. We have no affiliation with the developers
             or storefronts we cover. <a href="/about#guide-policy">How we check guides</a> &middot; <a href="/contact#corrections">Report a correction</a>.
+          </p>
+          <p id="privacy-controls">
+            <a href="/privacy-policy#choices">How to change privacy choices</a>
+            <button type="button" id="consent-settings" hidden>Privacy and cookie settings</button>
+            <span role="status" id="consent-status"></span>
           </p>
         </section>
       </main>

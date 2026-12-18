@@ -127,13 +127,21 @@
   const finish = panel.querySelector('input[type="checkbox"]');
   const details = panel.querySelectorAll(".haul-detail");
   const result = document.getElementById("haul-result");
+  const share = document.querySelector("#haul-share input");
+  share.addEventListener("focus", () => share.select());
+  share.addEventListener("click", () => share.select());
   function update() {
     if (inputs.some(input => !input.validity.valid)) {
+      share.value = "";
+      share.disabled = true;
       details.forEach(line => line.textContent = "");
       result.textContent = "Use whole numbers from 1 to 1,000,000. Return time can also be zero.";
       return;
     }
     const [units, ...routes] = inputs.map(input => input.valueAsNumber);
+    share.disabled = false;
+    share.value = document.querySelector('link[rel="canonical"]').href +
+      "#haul=" + [units, ...routes, Number(finish.checked)].join(",");
     const totals = [0, 1].map(i => {
       const [capacity, delivery, back] = routes.slice(i * 3, i * 3 + 3);
       const trips = Math.ceil(units / capacity);
@@ -141,7 +149,8 @@
       const minutes = trips * delivery + returns * back;
       const last = units - (trips - 1) * capacity;
       details[i].textContent = minutes + " min · " + trips + (trips === 1 ? " trip" : " trips") +
-        " · " + returns + (returns === 1 ? " return" : " returns") + " · final load " + last + "/" + capacity;
+        " · " + returns + (returns === 1 ? " return" : " returns") + " · final load " + last + "/" + capacity +
+        " · spare capacity " + (capacity - last);
       return minutes;
     });
     const gap = totals[0] - totals[1];
@@ -154,6 +163,22 @@
     finish.checked = false;
     update();
   });
-  update();
   panel.hidden = false;
+  function restore() {
+    if (!location.hash.startsWith("#haul=")) return;
+    const raw = location.hash.slice(6);
+    const values = raw.split(",").map(Number);
+    if (!/^(?:\d{1,7},){7}[01]$/.test(raw) ||
+        inputs.some((input, i) => values[i] < Number(input.min) || values[i] > Number(input.max))) {
+      result.textContent = "This link has invalid inputs. Your current values are unchanged.";
+    } else {
+      inputs.forEach((input, i) => input.value = values[i]);
+      finish.checked = values[7] === 1;
+      update();
+    }
+    document.getElementById("haul").scrollIntoView();
+  }
+  update();
+  window.addEventListener("hashchange", restore);
+  restore();
 })();

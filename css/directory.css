@@ -62,3 +62,4 @@
 #haul button { cursor: pointer; }
 #haul :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 #haul .haul-detail { color: var(--link); margin-bottom: 0; }
+#haul-share input { width: 100%; min-width: 0; font-size: 16px; }

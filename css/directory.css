@@ -36,3 +36,16 @@
   .guide-controls button { flex: 1; }
   #guides { scroll-margin-top: 10px; }
 }
+
+#haul { scroll-margin-top: 90px; margin-block: 2rem; overflow-wrap: anywhere; }
+#haul-controls { background: var(--bg-2); border: 1px solid var(--border-light); border-radius: 14px; padding: clamp(12px, 3vw, 24px); }
+.haul-routes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr)); gap: 12px; margin-block: 14px; }
+#haul fieldset { margin: 0; min-width: 0; border: 1px solid #535d72; border-radius: 10px; padding: 12px; }
+#haul legend, #haul-result { color: var(--accent); font-weight: 700; }
+#haul label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-block: 6px; }
+#haul input, #haul button { color: var(--text); background: var(--bg); border-radius: 7px; border: 1px solid #65748a; padding: 8px; min-height: 44px; font: inherit; }
+#haul input[type=number] { width: 8em; max-width: 100%; margin-left: auto; }
+#haul input[type=checkbox] { width: 20px; accent-color: var(--accent); }
+#haul button { cursor: pointer; }
+#haul :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+#haul .haul-detail { color: var(--link); margin-bottom: 0; }

@@ -55,3 +55,42 @@
   filter.hidden = false;
   update();
 })();
+
+// Compare sequential trips. Integer bounds keep totals within safe precision.
+(() => {
+  const panel = document.getElementById("haul-controls");
+  if (!panel) return;
+  const inputs = [...panel.querySelectorAll('input[type="number"]')];
+  const finish = panel.querySelector('input[type="checkbox"]');
+  const details = panel.querySelectorAll(".haul-detail");
+  const result = document.getElementById("haul-result");
+  function update() {
+    if (inputs.some(input => !input.validity.valid)) {
+      details.forEach(line => line.textContent = "");
+      result.textContent = "Use whole numbers from 1 to 1,000,000. Return time can also be zero.";
+      return;
+    }
+    const [units, ...routes] = inputs.map(input => input.valueAsNumber);
+    const totals = [0, 1].map(i => {
+      const [capacity, delivery, back] = routes.slice(i * 3, i * 3 + 3);
+      const trips = Math.ceil(units / capacity);
+      const returns = finish.checked ? trips : trips - 1;
+      const minutes = trips * delivery + returns * back;
+      const last = units - (trips - 1) * capacity;
+      details[i].textContent = minutes + " min · " + trips + (trips === 1 ? " trip" : " trips") +
+        " · " + returns + (returns === 1 ? " return" : " returns") + " · final load " + last + "/" + capacity;
+      return minutes;
+    });
+    const gap = totals[0] - totals[1];
+    result.textContent = gap === 0 ? "Both routes take " + totals[0] + " minutes." :
+      "Route " + (gap < 0 ? "A" : "B") + " saves " + Math.abs(gap) + " min.";
+  }
+  panel.addEventListener("input", update);
+  panel.querySelector("button").addEventListener("click", () => {
+    inputs.forEach(input => input.value = input.defaultValue);
+    finish.checked = false;
+    update();
+  });
+  update();
+  panel.hidden = false;
+})();

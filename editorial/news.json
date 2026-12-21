@@ -131,5 +131,21 @@
     "price": 16.74,
     "checked": "2026-12-18T01:04:41Z",
     "published": "2026-12-18"
+  },
+  {
+    "game": "mewgenics",
+    "slug": "mewgenics-kitten-limit-bottle-cap",
+    "event": "2026-12-20",
+    "kind": "Update",
+    "title": "Mewgenics beta changes which kittens you keep and when to look for a Bottle Cap",
+    "summary": "Check your house size before planning a litter in the Butch Jobs beta. In 1.2.21759, the Kitten Limit starts at 20 cats in a Small House, 30 in a Medium House and 50 in a Large House. Below your threshold, the limit is off. When it applies, the game picks kittens at random.",
+    "impact": "Take a house with 25 cats. A Small House has crossed its threshold, while a Medium House is still five cats short of its own. If you want to keep a particular kitten, don't count on its stats to protect it from the random pick.",
+    "action": "The December 21 beta hotfix 1.2.21765 gives you another option. When Butch awards special furniture, the Bottle Cap gets priority if you have at least 50 cats in the house and he hasn't given you one yet. It lifts the limit in one room. Plan around that room, and check your beta version before relying on the reward priority.",
+    "source": "https://steamcommunity.com/games/686060/announcements/detail/562550611789218919",
+    "additionalSource": "https://steamcommunity.com/games/686060/announcements/detail/562550611789218933",
+    "sourceName": "Mewgenics on Steam",
+    "guide": "/patches/",
+    "guideLabel": "Compare Mewgenics patch notes by branch",
+    "published": "2026-12-21"
   }
 ]

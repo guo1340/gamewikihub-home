@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
 <title>GameWikiHub news</title><link>https://gamewikihub.com/news/</link><description>Independent updates for strategy and survival players.</description>
 <atom:link href="https://gamewikihub.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Mewgenics - Mewgenics beta changes which kittens you keep and when to look for a Bottle Cap</title>
+<link>https://gamewikihub.com/news/mewgenics-kitten-limit-bottle-cap/</link><guid>https://gamewikihub.com/news/mewgenics-kitten-limit-bottle-cap/</guid>
+<dc:date>2026-12-21</dc:date>
+<description>Event 20 Dec 2026. Check your house size before planning a litter in the Butch Jobs beta. In 1.2.21759, the Kitten Limit starts at 20 cats in a Small House, 30 in a Medium House and 50 in a Large House. Below your threshold, the limit is off. When it applies, the game picks kittens at random. Take a house with 25 cats. A Small House has crossed its threshold, while a Medium House is still five cats short of its own. If you want to keep a particular kitten, don't count on its stats to protect it from the random pick.</description></item>
 <item><title>Dwarf Fortress - Dwarf Fortress 53.18 steers work orders toward shorter queues</title>
 <link>https://gamewikihub.com/news/dwarf-fortress-53-18-work-orders/</link><guid>https://gamewikihub.com/news/dwarf-fortress-53-18-work-orders/</guid>
 <dc:date>2026-12-18</dc:date>

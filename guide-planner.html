@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Game guide planner | Build a reading list for your next run</title>
+  <meta name="description" content="Pick a starting town in Project Zomboid, plan a Kenshi route or compare Starsector ships. Build a shareable reading list from guides for nine games.">
+  <link rel="canonical" href="https://gamewikihub.com/guide-planner">
+  <link rel="stylesheet" href="/css/style.css?v=20261217">
+  <link rel="stylesheet" href="/css/guide-planner.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script defer src="/js/privacy-controls.js"></script>
+  <script defer src="/js/guide-planner.js"></script>
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="https://gamewikihub.com/" data-section-link="home">
+    GAMEWIKIHUB<small>fan wikis - unofficial</small>
+  </a>
+  <nav class="top" aria-label="Primary navigation">
+    <a href="/" data-section-link="home">Home</a>
+    <a href="/news/" data-section-link="news">News</a>
+    <a href="/best-survival-games-2026" data-section-link="best-games">Best Games</a>
+    <a href="/rimworld-vs-dwarf-fortress" data-section-link="comparisons">Comparisons</a>
+    <a href="/which-game-should-you-play-first" data-section-link="start-here">Start Here</a>
+    <a href="/about" data-section-link="about">About</a>
+    <a href="/contact" data-section-link="contact">Contact</a>
+  </nav>
+</header>
+
+<main class="planner">
+  <div class="intro">
+    <a href="/#guides">Guides and calculators</a>
+    <h1>Plan your next run</h1>
+    <p>Pick a game and a task. For a first trip out of Rosewood, for example, read the town guide, compare vehicles and check your first aid supplies.</p>
+    <noscript>Browse the links below. Enable JavaScript to filter guides and build a reading list.</noscript>
+  </div>
+  <div id="filters" hidden>
+    <label>Game<select id="game"><option value="">All games</option></select></label>
+    <label>Search guides<input id="keyword" type="search" placeholder="Town, trait, weapon…" maxlength="90"></label>
+    <button id="reset" type="button">Reset filters</button>
+    <p role="status" id="matches"></p>
+  </div>
+  <div class="workspace">
+    <aside id="list" hidden aria-labelledby="list-title">
+      <h2 id="list-title">Your reading list</h2>
+      <p id="prompt">Use + to add up to eight guides in reading order. Bookmark the page to keep your list.</p>
+      <ol id="saved"></ol>
+      <div class="actions"><button type="button" id="copy">Copy list link</button><button type="button" id="empty">Clear list</button></div>
+      <p id="feedback" role="status"></p>
+      <input id="manual" aria-label="Reading list link to copy" readonly hidden>
+    </aside>
+    <div id="topics">
+<section class="game-group" id="project-zomboid"><h2>Project Zomboid</h2>
+<section class="task"><h3>Choose your starting town</h3><p>Pick two maps and compare the first place you would stop for supplies.</p><ul>
+<li><a href="https://project-zomboid.gamewikihub.com/maps/muldraugh/">Muldraugh</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/maps/riverside/">Riverside</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/maps/rosewood/">Rosewood</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/maps/west-point/">West Point</a></li>
+</ul></section>
+<section class="task"><h3>Build a character for your save</h3><p>Start with your game build. Check Lucky before copying an older trait list.</p><ul>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/lucky/">Lucky in Build 42</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/brave/">Brave</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/cats-eyes/">Cat’s Eyes</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/dextrous/">Dextrous</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/fast-learner/">Fast Learner</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/keen-hearing/">Keen Hearing</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/outdoorsman/">Outdoorsman</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/wakeful/">Wakeful</a></li>
+</ul></section>
+<section class="task"><h3>Plan for a bad day</h3><p>Pair a drawback with a recovery plan. Decide what you will carry for the first night.</p><ul>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/hearty-appetite/">Hearty Appetite</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/prone-to-illness/">Prone To Illness</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/traits/slow-healer/">Slow Healer</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/skills/first-aid/">First Aid</a></li>
+</ul></section>
+<section class="task"><h3>Pack for a supply run</h3><p>Pick a vehicle, a close-range option and a fallback. Check server rules before a multiplayer trip.</p><ul>
+<li><a href="https://project-zomboid.gamewikihub.com/vehicles/overview/">Vehicle basics</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/vehicles/best-vehicles/">Compare vehicles</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/weapons/hand-axe/">Hand Axe</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/weapons/hunting-knife/">Hunting Knife</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/weapons/machete/">Machete</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/weapons/spear/">Spear</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/weapons/pistol/">Pistol</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/weapons/shotgun/">Shotgun</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/weapons/hunting-rifle/">Hunting Rifle</a></li>
+<li><a href="https://project-zomboid.gamewikihub.com/multiplayer/pvp-guide/">PvP guide</a></li>
+</ul></section>
+</section>
+<section class="game-group" id="kenshi"><h2>Kenshi</h2>
+<section class="task"><h3>Plot a route</h3><p>Choose a town to visit and read about the regions you plan to cross.</p><ul>
+<li><a href="https://kenshi.gamewikihub.com/cities/admag/">Admag</a></li>
+<li><a href="https://kenshi.gamewikihub.com/regions/border-zone/">Border Zone</a></li>
+<li><a href="https://kenshi.gamewikihub.com/regions/black-desert/">Black Desert</a></li>
+<li><a href="https://kenshi.gamewikihub.com/regions/sonorous-dark/">Sonorous Dark</a></li>
+</ul></section>
+<section class="task"><h3>Identify a threat</h3><p>Look up the creature or faction you saw before deciding whether to return.</p><ul>
+<li><a href="https://kenshi.gamewikihub.com/creatures/gorillos/">Gorillos</a></li>
+<li><a href="https://kenshi.gamewikihub.com/creatures/river-raptors/">River Raptors</a></li>
+<li><a href="https://kenshi.gamewikihub.com/creatures/security-spiders/">Security Spiders</a></li>
+<li><a href="https://kenshi.gamewikihub.com/factions/reavers/">Reavers</a></li>
+</ul></section>
+<section class="task"><h3>Change your fighting style</h3><p>Compare equipment penalties and backup weapons, or try planning a run without combat.</p><ul>
+<li><a href="https://kenshi.gamewikihub.com/guides/armor-penalties/">Armor Penalties</a></li>
+<li><a href="https://kenshi.gamewikihub.com/weapons/paladins-cross/">Paladin’s Cross</a></li>
+<li><a href="https://kenshi.gamewikihub.com/weapons/sidearms/">Sidearms</a></li>
+<li><a href="https://kenshi.gamewikihub.com/guides/pacifist-run/">Pacifist Run</a></li>
+<li><a href="https://kenshi.gamewikihub.com/mods/combat-mods/">Combat Mods</a></li>
+</ul></section>
+<section class="task"><h3>Explore the world beyond a run</h3><p>Keep lore separate from community announcements.</p><ul>
+<li><a href="https://kenshi.gamewikihub.com/lore/behemoths/">Behemoth lore</a></li>
+<li><a href="https://gamewikihub.com/news/kenshi-community-three-million/">News · Steam profile art</a></li>
+</ul></section>
+</section>
+<section class="game-group" id="mewgenics"><h2>Mewgenics</h2>
+<section class="task"><h3>Choose your next class</h3><p>Compare two class pages and decide what you want the next cat to do.</p><ul>
+<li><a href="https://mewgenics.gamewikihub.com/classes/druid/">Druid</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/classes/fighter/">Fighter</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/classes/hunter/">Hunter</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/classes/mage/">Mage</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/classes/tank/">Tank</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/classes/thief/">Thief</a></li>
+</ul></section>
+<section class="task"><h3>Choose the next stop</h3><p>Check the route out of the Alley, then look up the hazards at your destination.</p><ul>
+<li><a href="https://mewgenics.gamewikihub.com/biomes/alley/">Alley exits</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/biomes/junkyard/">Junkyard</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/biomes/sewer/">Sewers</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/biomes/desert/">Desert water</a></li>
+</ul></section>
+<section class="task"><h3>Check an effect by name</h3><p>Use the in-game name when comparing an ability, item or mutation.</p><ul>
+<li><a href="https://mewgenics.gamewikihub.com/abilities/bless/">Bless</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/items/spiked-collar/">Spiked Collar</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/mutations/thorns/">Thorn Tail and Deer Horns</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/mutations/turtle-tail/">Turtle Bod and Turtle Head</a></li>
+<li><a href="https://mewgenics.gamewikihub.com/cats/midnight/">Midnight Empress</a></li>
+</ul></section>
+</section>
+<section class="game-group" id="starsector"><h2>Starsector</h2>
+<section class="task"><h3>Choose a fleet role</h3><p>Start with the ships you fly, then check how you want the rest of the fleet to behave.</p><ul>
+<li><a href="https://starsector.gamewikihub.com/ships/frigates/">Frigates</a></li>
+<li><a href="https://starsector.gamewikihub.com/fleet-building/carrier-fleets/">Carrier Fleets</a></li>
+<li><a href="https://starsector.gamewikihub.com/combat/fighter-control/">Fighter Control</a></li>
+<li><a href="https://starsector.gamewikihub.com/combat/armor-mechanics/">Armor Mechanics</a></li>
+<li><a href="https://starsector.gamewikihub.com/guides/ai-manipulation/">AI behavior</a></li>
+<li><a href="https://starsector.gamewikihub.com/skills/best-leadership-skills/">Leadership skills</a></li>
+</ul></section>
+<section class="task"><h3>Plan a late campaign</h3><p>Choose a fleet to work toward and a reason to take it out.</p><ul>
+<li><a href="https://starsector.gamewikihub.com/fleet-building/endgame-fleets/">Endgame Fleets</a></li>
+<li><a href="https://starsector.gamewikihub.com/guides/best-ship-tier-list/">Ship tier list</a></li>
+<li><a href="https://starsector.gamewikihub.com/exploration/domain-era-ruins/">Domain-era ruins</a></li>
+<li><a href="https://gamewikihub.com/news/starsector-0985a-diktat/">News · Sindrian Diktat</a></li>
+</ul></section>
+<section class="task"><h3>Check a mod list</h3><p>Check compatibility with your installed version before changing a campaign.</p><ul>
+<li><a href="https://starsector.gamewikihub.com/patch-notes/mod-compatibility/">Compatibility checks</a></li>
+<li><a href="https://starsector.gamewikihub.com/mods/iron-shell/">Iron Shell</a></li>
+<li><a href="https://starsector.gamewikihub.com/mods/starship-legends/">Starship Legends</a></li>
+<li><a href="https://starsector.gamewikihub.com/mods/tahlan-shipworks/">Tahlan Shipworks</a></li>
+<li><a href="https://starsector.gamewikihub.com/mods/unknown-skies/">Unknown Skies</a></li>
+</ul></section>
+</section>
+<section class="game-group" id="dwarf-fortress"><h2>Dwarf Fortress</h2>
+<section class="task"><h3>Start a fortress</h3><p>Pick your edition, then choose an industry to set up.</p><ul>
+<li><a href="https://dwarf-fortress.gamewikihub.com/">Dwarf Fortress wiki</a></li>
+<li><a href="https://dwarf-fortress.gamewikihub.com/beginner-guide/steam-vs-classic/">Steam or Classic</a></li>
+<li><a href="https://dwarf-fortress.gamewikihub.com/industry/leather-industry/">Leather Industry</a></li>
+<li><a href="https://dwarf-fortress.gamewikihub.com/about/">About this wiki</a></li>
+</ul></section>
+<section class="task"><h3>Organize a defense</h3><p>Choose a threat and compare it with your military plan.</p><ul>
+<li><a href="https://dwarf-fortress.gamewikihub.com/guides/best-military-setup/">First military setup</a></li>
+<li><a href="https://dwarf-fortress.gamewikihub.com/creatures/dragons/">Dragons</a></li>
+<li><a href="https://dwarf-fortress.gamewikihub.com/creatures/necromancers/">Necromancers</a></li>
+<li><a href="https://dwarf-fortress.gamewikihub.com/creatures/werebeasts/">Werebeasts</a></li>
+</ul></section>
+</section>
+<section class="game-group" id="foxhole"><h2>Foxhole</h2>
+<section class="task"><h3>Join your first effort</h3><p>Decide on a role before leaving the deployment screen. Check the beginner mistakes before loading up.</p><ul>
+<li><a href="https://foxhole.gamewikihub.com/guides/first-deployment/">First Deployment</a></li>
+<li><a href="https://foxhole.gamewikihub.com/guides/best-role-for-beginners/">Pick a role</a></li>
+<li><a href="https://foxhole.gamewikihub.com/guides/common-beginner-mistakes/">Beginner mistakes</a></li>
+</ul></section>
+<section class="task"><h3>Prepare a crew</h3><p>Pick the task your group is taking on and check who will handle supplies.</p><ul>
+<li><a href="https://foxhole.gamewikihub.com/artillery/mortar-basics/">Mortar Basics</a></li>
+<li><a href="https://foxhole.gamewikihub.com/facilities/common-facility-mistakes/">Facility mistakes</a></li>
+<li><a href="https://foxhole.gamewikihub.com/building/maintenance-supplies/">Maintenance Supplies</a></li>
+</ul></section>
+</section>
+<section class="game-group" id="vintage-story"><h2>Vintage Story</h2>
+<section class="task"><h3>Plan a homestead</h3><p>Compare the food you can grow or raise with what you can preserve.</p><ul>
+<li><a href="https://vintage-story.gamewikihub.com/">Vintage Story wiki</a></li>
+<li><a href="https://vintage-story.gamewikihub.com/farming/animal-husbandry/">Animal Husbandry</a></li>
+<li><a href="https://vintage-story.gamewikihub.com/farming/crop-farming/">Crop Farming</a></li>
+<li><a href="https://vintage-story.gamewikihub.com/farming/food-preservation/">Food Preservation</a></li>
+<li><a href="https://gamewikihub.com/news/vintage-story-combat-preview/">News · Combat preview</a></li>
+</ul></section>
+</section>
+<section class="game-group" id="rimworld"><h2>RimWorld</h2>
+<section class="task"><h3>Compare colony sites</h3><p>Choose two biomes and write down what you would grow in each before committing to a map.</p><ul>
+<li><a href="https://rimworld.gamewikihub.com/biomes/jungle/">Jungle</a></li>
+<li><a href="https://rimworld.gamewikihub.com/biomes/temperate-forest/">Temperate Forest</a></li>
+<li><a href="https://rimworld.gamewikihub.com/biomes/desert/">Desert</a></li>
+<li><a href="https://rimworld.gamewikihub.com/farming/crop-guide/">Crop planner</a></li>
+</ul></section>
+</section>
+<section class="game-group" id="caves-of-qud"><h2>Caves of Qud</h2>
+<section class="task"><h3>Prepare for an expedition</h3><p>Select a destination and mark a stopping point for your return trip.</p><ul>
+<li><a href="https://caves-of-qud.gamewikihub.com/maps/joppa/">Joppa</a></li>
+<li><a href="https://caves-of-qud.gamewikihub.com/maps/salt-marshes/">Salt Marshes</a></li>
+<li><a href="https://caves-of-qud.gamewikihub.com/maps/six-day-stilt/">Six Day Stilt</a></li>
+<li><a href="https://caves-of-qud.gamewikihub.com/maps/rainbow-wood/">Rainbow Wood</a></li>
+</ul></section>
+</section>
+    </div>
+  </div>
+  <p class="fineprint">This is a selection of guides and news. Check each page for version notes, especially when using mods. <a href="/about#guide-policy">How we check guides</a> · <a href="/contact#corrections">Report a correction</a></p>
+  <p id="privacy-controls">
+            <a href="/privacy-policy#choices">How to change privacy choices</a>
+            <button type="button" id="consent-settings" hidden>Privacy and cookie settings</button>
+            <span role="status" id="consent-status"></span>
+          </p>
+</main>
+<footer class="site">
+  <nav class="footer-links" aria-label="Site information">
+    <a href="/news/">News</a>
+    <a href="/news/feed.xml">RSS</a>
+    <a href="/about">About</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <p>
+    GameWikiHub - Unofficial fan wikis - All game names and trademarks are
+    property of their respective owners - &copy; 2026. All rights reserved.
+  </p>
+</footer>
+
+</body>
+</html>

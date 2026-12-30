@@ -86,7 +86,7 @@ function guide(n) {
   if (n.game === "steam") return origin + n.guide;
   const [route, fragment] = n.guide.split("#");
   const directory = route.endsWith("/") ? route : route + "/";
-  return "https://" + n.game + ".gamewikihub.com" + directory + (fragment ? "#" + fragment : "");
+  return "https://" + (n.game === "rimworld" ? "colony" : n.game) + ".gamewikihub.com" + directory + (fragment ? "#" + fragment : "");
 }
 function timing(n){
   if(!["Sale","Deal"].includes(n.kind)) return "";

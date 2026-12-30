@@ -58,7 +58,7 @@ def site_for(job):
     if job["kind"]=="news":return HUB,"gamewikihub-home","main"
     need(job["kind"]=="guide","unknown job")
     for game in SITES:
-        origin="https://"+game+".gamewikihub.com"
+        origin="https://"+('colony' if game=='rimworld' else game)+".gamewikihub.com"
         if re.fullmatch(re.escape(origin)+r"/(?:[a-z0-9-]+/)+",job["url"]):
             return origin,game+"-wiki","master"
     raise Hold("unsafe wiki URL")
@@ -99,7 +99,7 @@ def news(job):
     need(re.fullmatch(game+"-"+n["event"]+"-[a-f0-9]{12}",n["slug"]),"bad slug")
     need(re.fullmatch(r"/(?:[a-z0-9-]+/)+",n["guide"]),"bad guide path")
     source_url(game,n["source"],True)
-    guide="https://"+game+".gamewikihub.com"+n["guide"]
+    guide="https://"+('colony' if game=='rimworld' else game)+".gamewikihub.com"+n["guide"]
     canonical(fetch(guide),guide)
     file=Path("editorial/news.json")
     rows=json.loads(read(file))
@@ -128,7 +128,7 @@ def news(job):
 
 def guide(job):
     url=job["url"]
-    game=urlsplit(url).hostname.split('.')[0]
+    game='rimworld' if urlsplit(url).hostname=='colony.gamewikihub.com' else urlsplit(url).hostname.split('.')[0]
     source_url(game,job["source"],False)
     need(24<=len(job["quote"])<=400,"missing evidence")
     source=job["source"]

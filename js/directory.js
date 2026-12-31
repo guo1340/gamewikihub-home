@@ -130,7 +130,40 @@
   const share = document.querySelector("#haul-share input");
   share.addEventListener("focus", () => share.select());
   share.addEventListener("click", () => share.select());
+  const time = document.getElementById("time-left");
+  const bars = document.getElementById("deadline-bars");
+  const verdict = document.getElementById("deadline-result");
+  const rule = document.getElementById("deadline-rule");
+  function deadline() {
+    rule.textContent = finish.checked ? "Include the last return." : "Stop at the last delivery.";
+    bars.hidden = true;
+    if (!time.validity.valid || inputs.slice(1).some(field => !field.validity.valid)) {
+      verdict.textContent = !time.validity.valid ? "Enter 0 to 1,000,000 whole minutes." : "Check the route inputs below.";
+      return;
+    }
+    const amounts = ["A", "B"].map((name, i) => {
+      const [load, out, back] = inputs.slice(1 + i * 3, 4 + i * 3).map(field => field.valueAsNumber);
+      // A one-way finish saves exactly one return on any nonempty trip sequence.
+      const trips = Math.floor((time.valueAsNumber + (finish.checked ? 0 : back)) / (out + back));
+      const total = trips * load;
+      const row = bars.children[i];
+      row.querySelector("b").textContent = "Route " + name + " · " + total.toLocaleString("en-US") + (total === 1 ? " unit" : " units");
+      row.querySelector("small").textContent = trips + (trips === 1 ? " load" : " loads") + " × " + load + " · " + out + " min out, " + back + " back";
+      return total;
+    });
+    const max = Math.max(...amounts);
+    amounts.forEach((amount, i) => {
+      bars.children[i].querySelector("i").style.width = (max ? 100 * amount / max : 0) + "%";
+    });
+    const gap = Math.abs(amounts[0] - amounts[1]);
+    verdict.textContent = !max ? "Neither route fits." : !gap ? "Both routes move the same amount." :
+      "Route " + (amounts[0] > amounts[1] ? "A" : "B") + " moves " + gap.toLocaleString("en-US") + (gap === 1 ? " more unit." : " more units.");
+    bars.hidden = false;
+  }
+  time.addEventListener("input", deadline);
+  document.getElementById("deadline-controls").hidden = false;
   function update() {
+    deadline();
     if (inputs.some(input => !input.validity.valid)) {
       share.value = "";
       share.disabled = true;
@@ -161,6 +194,7 @@
   panel.querySelector("button").addEventListener("click", () => {
     inputs.forEach(input => input.value = input.defaultValue);
     finish.checked = false;
+    time.value = time.defaultValue;
     update();
   });
   panel.hidden = false;
@@ -180,5 +214,6 @@
   }
   update();
   window.addEventListener("hashchange", restore);
+  window.addEventListener("pageshow", event => { if (event.persisted) update(); });
   restore();
 })();

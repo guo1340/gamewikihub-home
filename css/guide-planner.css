@@ -14,7 +14,14 @@
 #filters { display:grid; grid-template-columns:1fr 1.6fr auto; align-items:end; gap:12px; margin:24px 0 }
 #filters label { min-width:0; font-weight:600 }
 #filters :is(input,select) { display:block; width:100%; margin-top:6px; font-weight:400; color-scheme:dark }
-#matches { grid-column:1/-1; font-size:.94rem }
+#filters .tools-check { display:flex; align-items:center; gap:8px; min-height:44px; cursor:pointer }
+#filters #tools-only { width:19px; height:19px; min-height:0; margin:0; accent-color:var(--accent) }
+#matches { grid-column:2/-1; align-self:center; font-size:.94rem }
+#starters { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:0 0 26px }
+#starters strong { margin-right:6px }
+.planner #starters button { color:var(--accent); cursor:pointer; font-size:.93rem }
+.planner #starters button:hover { border-color:var(--accent) }
+.task li[data-tool] a::before { content:attr(data-kind); display:block; font-size:.8rem; color:var(--accent) }
 .workspace { display:flex; flex-direction:row-reverse; align-items:flex-start; gap:clamp(20px,4vw,46px) }
 #topics { flex:1; min-width:0 }
 #list { width:32%; background:var(--bg-2); border:1px solid var(--border-light); border-top:3px solid var(--accent); padding:18px; border-radius:10px; position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto }
@@ -45,4 +52,6 @@
   #list { position:static; max-height:none }
   #filters { grid-template-columns:1fr auto; margin-bottom:14px }
   #filters label:first-child { grid-column:1/-1 }
+  #starters strong { width:100% }
+  #matches { grid-column:1/-1 }
 }

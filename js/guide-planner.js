@@ -2,6 +2,7 @@
   const $ = id => document.getElementById(id);
   const groups = Array.from(document.querySelectorAll('.game-group'));
   const catalog = new Map();
+  const picks = new Map();
   const limit = 8;
   const normalize = text => text.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const button = (text, label, click) => {
@@ -17,10 +18,15 @@
     $('game').add(new Option(game, group.id));
     for (const link of group.querySelectorAll('li a')) {
       const url = new URL(link.href);
-      const id = url.hostname.split('.')[0] + url.pathname.replaceAll('/', '.').replace(/\.$/, '');
+      // Preserve established page keys, including Crop planner. Two Starsector
+      // tools share one page but must open and save independently.
+      const base = url.hostname.split('.')[0] + url.pathname.replaceAll('/', '.').replace(/\.$/, '');
+      const id = url.hash === '#trade-plan' ? base + '.trade-plan' : base;
       const row = link.closest('li');
+      if (row.dataset.pick) picks.set(row.dataset.pick, id);
       const task = row.closest('.task');
-      const search = normalize([game, task.querySelector('h3').textContent, link.textContent, url.pathname].join(' '));
+      const search = normalize([game, task.querySelector('h3').textContent, link.textContent,
+        url.pathname, row.dataset.tool, row.dataset.terms].join(' '));
       const toggle = button('+', 'Add ' + link.textContent, () => change(id));
       row.append(toggle);
       catalog.set(id, {game, group, row, link, search, toggle});
@@ -68,7 +74,8 @@
     paint(list.length === limit ? 'List full. Remove a guide to add another.' : '');
   }
   function restore() {
-    const keys = location.hash.startsWith('#read=') ? location.hash.slice(6).split(',') : [];
+    const keys = location.hash.startsWith('#read=') ? location.hash.slice(6).split(',').map(key =>
+      key.replace(/^rimworld\./, 'colony.')) : [];
     list = [...new Set(keys.filter(key => catalog.has(key)))].slice(0, limit);
     paint(keys.length === list.length ? '' : 'Only available guides were loaded, up to eight.');
   }
@@ -76,7 +83,8 @@
     const terms = normalize($('keyword').value).split(' ');
     let count = 0;
     for (const {row, search, group} of catalog.values()) {
-      row.hidden = Boolean($('game').value && $('game').value !== group.id) || !terms.every(term => search.includes(term));
+      row.hidden = ($('tools-only').checked && !row.dataset.tool) ||
+        Boolean($('game').value && $('game').value !== group.id) || !terms.every(term => search.includes(term));
       if (!row.hidden) count++;
     }
     for (const group of groups) {
@@ -99,10 +107,34 @@
       $('feedback').textContent = 'Copy the selected link.';
     }
   });
+  for (const preset of $('starters').querySelectorAll('button')) {
+    const ids = preset.dataset.pack.split(',').map(key => picks.get(key));
+    if (!ids.every(id => catalog.has(id))) {
+      preset.hidden = true;
+      continue;
+    }
+    preset.setAttribute('aria-label', 'Add ' + preset.textContent + ' to your reading list');
+    preset.addEventListener('click', () => {
+      const next = [...new Set([...list, ...ids])];
+      const added = next.length - list.length;
+      if (next.length > limit) {
+        const excess = next.length - limit;
+        paint('Remove ' + excess + (excess === 1 ? ' item' : ' items') + ' to fit this quick list.');
+      } else {
+        list = next;
+        history.replaceState(null, '', address());
+        paint(added ? 'Added ' + added + (added === 1 ? ' item.' : ' items.') : 'Already on your list.');
+      }
+      $('list-title').tabIndex = -1;
+      $('list-title').focus();
+    });
+  }
+  $('tools-only').addEventListener('change', filter);
   $('keyword').addEventListener('input', filter);
   $('game').addEventListener('change', filter);
   $('reset').addEventListener('click', () => {
     $('keyword').value = $('game').value = '';
+    $('tools-only').checked = false;
     filter();
     $('keyword').focus();
   });
@@ -118,5 +150,5 @@
   window.addEventListener('hashchange', restore);
   restore();
   filter();
-  $('list').hidden = $('filters').hidden = false;
+  $('starters').hidden = $('list').hidden = $('filters').hidden = false;
 })();

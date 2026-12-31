@@ -3,14 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Game guide planner | Build a reading list for your next run</title>
-  <meta name="description" content="Pick a starting town in Project Zomboid, plan a Kenshi route or compare Starsector ships. Build a shareable reading list from guides for nine games.">
+  <title>Game guide planner | Share guides and calculators for 9 games</title>
+  <meta name="description" content="Plan a Project Zomboid winter, budget a Starsector trade run or size a RimWorld harvest. Pick up to eight guides and tools and share one link with your group.">
+  <meta property="og:title" content="GameWikiHub | Plan a run with your group">
+  <meta property="og:description" content="Pick guides and calculators for nine games. Save your route or send a reading list to your group.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gamewikihub.com/guide-planner">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="GameWikiHub news" href="/news/feed.xml">
   <link rel="canonical" href="https://gamewikihub.com/guide-planner">
   <link rel="stylesheet" href="/css/style.css?v=20261217">
-  <link rel="stylesheet" href="/css/guide-planner.css">
+  <link rel="stylesheet" href="/css/guide-planner.css?v=20261231">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script defer src="/js/privacy-controls.js"></script>
-  <script defer src="/js/guide-planner.js"></script>
+  <script defer src="/js/guide-planner.js?v=20261231"></script>
 </head>
 <body>
 <header class="site">
@@ -32,19 +38,27 @@
   <div class="intro">
     <a href="/#guides">Guides and calculators</a>
     <h1>Plan your next run</h1>
-    <p>Pick a game and a task. For a first trip out of Rosewood, for example, read the town guide, compare vehicles and check your first aid supplies.</p>
+    <p>Find a guide or calculator for your next trip. Save up to eight picks in one link to reopen later or send to your group.</p>
     <noscript>Browse the links below. Enable JavaScript to filter guides and build a reading list.</noscript>
   </div>
   <div id="filters" hidden>
     <label>Game<select id="game"><option value="">All games</option></select></label>
-    <label>Search guides<input id="keyword" type="search" placeholder="Town, trait, weapon…" maxlength="90"></label>
+    <label>Search guides and tools<input id="keyword" type="search" placeholder="Town, trait, weapon…" maxlength="90"></label>
     <button id="reset" type="button">Reset filters</button>
+    <label class="tools-check"><input type="checkbox" id="tools-only"> Tools only</label>
     <p role="status" id="matches"></p>
+  </div>
+  <div id="starters" hidden>
+    <strong>Quick lists</strong>
+    <button type="button" data-pack="rosewood,vehicles,aid">Rosewood supply run</button>
+    <button type="button" data-pack="generator,winter">Zomboid winter</button>
+    <button type="button" data-pack="fleet,trade,freighter">Starsector trade run</button>
+    <button type="button" data-pack="pantry,food,field">RimWorld food plan</button>
   </div>
   <div class="workspace">
     <aside id="list" hidden aria-labelledby="list-title">
       <h2 id="list-title">Your reading list</h2>
-      <p id="prompt">Use + to add up to eight guides in reading order. Bookmark the page to keep your list.</p>
+      <p id="prompt">Use + or add a quick list. Your link saves the order of your picks. Calculator inputs stay on the tool pages.</p>
       <ol id="saved"></ol>
       <div class="actions"><button type="button" id="copy">Copy list link</button><button type="button" id="empty">Clear list</button></div>
       <p id="feedback" role="status"></p>
@@ -52,10 +66,14 @@
     </aside>
     <div id="topics">
 <section class="game-group" id="project-zomboid"><h2>Project Zomboid</h2>
+<section class="task"><h3>Keep the freezer running</h3><p>Check how long the generator can run, then compare that window with your time away and a possible delay.</p><ul>
+<li data-tool="Calculator" data-terms="reserve readings consumption hours calculator fridge freezer power fuel gas electricity appliances generators" data-pick="generator"><a data-kind="Calculator" href="https://project-zomboid.gamewikihub.com/skills/electrical/#generator">Generator runtime from fuel readings</a></li>
+<li data-tool="Calculator" data-terms="calculator planner trip delay cold weather budget food water fuel winter generator survival" data-pick="winter"><a data-kind="Calculator" href="https://project-zomboid.gamewikihub.com/guides/surviving-winter/#winter-plan">Winter supplies and freezer power</a></li>
+</ul></section>
 <section class="task"><h3>Choose your starting town</h3><p>Pick two maps and compare the first place you would stop for supplies.</p><ul>
 <li><a href="https://project-zomboid.gamewikihub.com/maps/muldraugh/">Muldraugh</a></li>
 <li><a href="https://project-zomboid.gamewikihub.com/maps/riverside/">Riverside</a></li>
-<li><a href="https://project-zomboid.gamewikihub.com/maps/rosewood/">Rosewood</a></li>
+<li data-pick="rosewood"><a href="https://project-zomboid.gamewikihub.com/maps/rosewood/">Rosewood</a></li>
 <li><a href="https://project-zomboid.gamewikihub.com/maps/west-point/">West Point</a></li>
 </ul></section>
 <section class="task"><h3>Build a character for your save</h3><p>Start with your game build. Check Lucky before copying an older trait list.</p><ul>
@@ -72,11 +90,11 @@
 <li><a href="https://project-zomboid.gamewikihub.com/traits/hearty-appetite/">Hearty Appetite</a></li>
 <li><a href="https://project-zomboid.gamewikihub.com/traits/prone-to-illness/">Prone To Illness</a></li>
 <li><a href="https://project-zomboid.gamewikihub.com/traits/slow-healer/">Slow Healer</a></li>
-<li><a href="https://project-zomboid.gamewikihub.com/skills/first-aid/">First Aid</a></li>
+<li data-pick="aid"><a href="https://project-zomboid.gamewikihub.com/skills/first-aid/">First Aid</a></li>
 </ul></section>
 <section class="task"><h3>Pack for a supply run</h3><p>Pick a vehicle, a close-range option and a fallback. Check server rules before a multiplayer trip.</p><ul>
 <li><a href="https://project-zomboid.gamewikihub.com/vehicles/overview/">Vehicle basics</a></li>
-<li><a href="https://project-zomboid.gamewikihub.com/vehicles/best-vehicles/">Compare vehicles</a></li>
+<li data-pick="vehicles"><a href="https://project-zomboid.gamewikihub.com/vehicles/best-vehicles/">Compare vehicles</a></li>
 <li><a href="https://project-zomboid.gamewikihub.com/weapons/hand-axe/">Hand Axe</a></li>
 <li><a href="https://project-zomboid.gamewikihub.com/weapons/hunting-knife/">Hunting Knife</a></li>
 <li><a href="https://project-zomboid.gamewikihub.com/weapons/machete/">Machete</a></li>
@@ -88,6 +106,9 @@
 </ul></section>
 </section>
 <section class="game-group" id="kenshi"><h2>Kenshi</h2>
+<section class="task"><h3>Staff an iron plate line</h3><p>Compare production with the time your haulers need to move each load.</p><ul>
+<li data-tool="Calculator" data-terms="hauler capacity shift storage calculator planner iron plates hauling labor labour workers staffing automation production workforce"><a data-kind="Calculator" href="https://kenshi.gamewikihub.com/base-building/automated-production/#plate-planner">Iron plate production and staffing</a></li>
+</ul></section>
 <section class="task"><h3>Plot a route</h3><p>Choose a town to visit and read about the regions you plan to cross.</p><ul>
 <li><a href="https://kenshi.gamewikihub.com/cities/admag/">Admag</a></li>
 <li><a href="https://kenshi.gamewikihub.com/regions/border-zone/">Border Zone</a></li>
@@ -102,6 +123,7 @@
 </ul></section>
 <section class="task"><h3>Change your fighting style</h3><p>Compare equipment penalties and backup weapons, or try planning a run without combat.</p><ul>
 <li><a href="https://kenshi.gamewikihub.com/guides/armor-penalties/">Armor Penalties</a></li>
+<li data-tool="Calculator" data-terms="weapons calculator indoor outdoors combat polearms"><a data-kind="Calculator" href="https://kenshi.gamewikihub.com/weapons/polearms/#polearm-controls">Indoor and outdoor polearm comparison</a></li>
 <li><a href="https://kenshi.gamewikihub.com/weapons/paladins-cross/">Paladin’s Cross</a></li>
 <li><a href="https://kenshi.gamewikihub.com/weapons/sidearms/">Sidearms</a></li>
 <li><a href="https://kenshi.gamewikihub.com/guides/pacifist-run/">Pacifist Run</a></li>
@@ -120,6 +142,7 @@
 <li><a href="https://mewgenics.gamewikihub.com/classes/mage/">Mage</a></li>
 <li><a href="https://mewgenics.gamewikihub.com/classes/tank/">Tank</a></li>
 <li><a href="https://mewgenics.gamewikihub.com/classes/thief/">Thief</a></li>
+<li data-tool="Log" data-terms="kitten litter parents starting breeding log genetics inheritance stats"><a data-kind="Log" href="https://mewgenics.gamewikihub.com/guides/genetics-guide/">Kitten and parent stat log</a></li>
 </ul></section>
 <section class="task"><h3>Choose the next stop</h3><p>Check the route out of the Alley, then look up the hazards at your destination.</p><ul>
 <li><a href="https://mewgenics.gamewikihub.com/biomes/alley/">Alley exits</a></li>
@@ -136,8 +159,14 @@
 </ul></section>
 </section>
 <section class="game-group" id="starsector"><h2>Starsector</h2>
+<section class="task"><h3>Price a trade run</h3><p>Budget the return leg first. Compare profit per day, then check how many trips would cover a new freighter.</p><ul>
+<li data-tool="Planner" data-terms="light years distance reserve cost calculator return trip travel range" data-pick="fleet"><a data-kind="Planner" href="https://starsector.gamewikihub.com/beginner-guides/supply-fuel-basics/#fleet-planner">Fleet fuel and supplies</a></li>
+<li data-tool="Calculator" data-terms="calculator planner fleet credits economy profit trade trading route daily income" data-pick="trade"><a data-kind="Calculator" href="https://starsector.gamewikihub.com/beginner-guides/supply-fuel-basics/#trade-plan">Trade profit per day</a></li>
+<li data-tool="Calculator" data-terms="calculator credits cargo profit fleet trading break even payback trips" data-pick="freighter"><a data-kind="Calculator" href="https://starsector.gamewikihub.com/fleet-building/early-game-fleets/#freighter">Freighter payback trips</a></li>
+</ul></section>
 <section class="task"><h3>Choose a fleet role</h3><p>Start with the ships you fly, then check how you want the rest of the fleet to behave.</p><ul>
 <li><a href="https://starsector.gamewikihub.com/ships/frigates/">Frigates</a></li>
+<li data-tool="Planner" data-terms="calculator planner destroyer crew deployment points reserve DP ships fleet enforcer hammerhead"><a data-kind="Planner" href="https://starsector.gamewikihub.com/ships/#destroyer">Destroyer crew and deployment limits</a></li>
 <li><a href="https://starsector.gamewikihub.com/fleet-building/carrier-fleets/">Carrier Fleets</a></li>
 <li><a href="https://starsector.gamewikihub.com/combat/fighter-control/">Fighter Control</a></li>
 <li><a href="https://starsector.gamewikihub.com/combat/armor-mechanics/">Armor Mechanics</a></li>
@@ -163,6 +192,7 @@
 <li><a href="https://dwarf-fortress.gamewikihub.com/">Dwarf Fortress wiki</a></li>
 <li><a href="https://dwarf-fortress.gamewikihub.com/beginner-guide/steam-vs-classic/">Steam or Classic</a></li>
 <li><a href="https://dwarf-fortress.gamewikihub.com/industry/leather-industry/">Leather Industry</a></li>
+<li data-tool="Calculator" data-terms="pig coke charcoal magma iron flux smelter fuel materials bars"><a data-kind="Calculator" href="https://dwarf-fortress.gamewikihub.com/industry/steel-production/#steel-planner">Steel inputs and smelter fuel</a></li>
 <li><a href="https://dwarf-fortress.gamewikihub.com/about/">About this wiki</a></li>
 </ul></section>
 <section class="task"><h3>Organize a defense</h3><p>Choose a threat and compare it with your military plan.</p><ul>
@@ -182,6 +212,7 @@
 <li><a href="https://foxhole.gamewikihub.com/artillery/mortar-basics/">Mortar Basics</a></li>
 <li><a href="https://foxhole.gamewikihub.com/facilities/common-facility-mistakes/">Facility mistakes</a></li>
 <li><a href="https://foxhole.gamewikihub.com/building/maintenance-supplies/">Maintenance Supplies</a></li>
+<li data-tool="Planner" data-terms="soldier dispatch delivery runs loads logistics calculator supplies truck shirts crates salvage scrap front bmats basic materials"><a data-kind="Planner" href="https://foxhole.gamewikihub.com/logistics/scrap-to-frontline/#delivery">Shirt crates and truck runs</a></li>
 </ul></section>
 </section>
 <section class="game-group" id="vintage-story"><h2>Vintage Story</h2>
@@ -190,15 +221,20 @@
 <li><a href="https://vintage-story.gamewikihub.com/farming/animal-husbandry/">Animal Husbandry</a></li>
 <li><a href="https://vintage-story.gamewikihub.com/farming/crop-farming/">Crop Farming</a></li>
 <li><a href="https://vintage-story.gamewikihub.com/farming/food-preservation/">Food Preservation</a></li>
+<li data-tool="Calculator" data-terms="days batches perish calculator spoilage survival storage satiety"><a data-kind="Calculator" href="https://vintage-story.gamewikihub.com/guides/survive-winter/#winter-planner">Winter food and spoilage</a></li>
 <li><a href="https://gamewikihub.com/news/vintage-story-combat-preview/">News · Combat preview</a></li>
 </ul></section>
 </section>
 <section class="game-group" id="rimworld"><h2>RimWorld</h2>
+<section class="task"><h3>Check the winter pantry</h3><p>See how long prepared meals will last without a cook. Then compare the food needed for winter with your harvest target.</p><ul>
+<li data-tool="Calculator" data-terms="calculator pantry cook sick meal shortage prepared food winter stock days" data-pick="pantry"><a data-kind="Calculator" href="https://colony.gamewikihub.com/#pantry-title">Ready meals while the cook is sick</a></li>
+<li data-tool="Calculator" data-terms="raw ingredients shortage harvest calculator meals colonists stockpile" data-pick="food"><a data-kind="Calculator" href="https://colony.gamewikihub.com/farming/winter-food-calculator/">Winter food requirement</a></li>
+</ul></section>
 <section class="task"><h3>Compare colony sites</h3><p>Choose two biomes and write down what you would grow in each before committing to a map.</p><ul>
 <li><a href="https://colony.gamewikihub.com/biomes/jungle/">Jungle</a></li>
 <li><a href="https://colony.gamewikihub.com/biomes/temperate-forest/">Temperate Forest</a></li>
 <li><a href="https://colony.gamewikihub.com/biomes/desert/">Desert</a></li>
-<li><a href="https://colony.gamewikihub.com/farming/crop-guide/">Crop planner</a></li>
+<li data-tool="Calculator" data-terms="calculator planner food rice sample farmland crops farming planting tiles fields yield harvest" data-pick="field"><a data-kind="Calculator" href="https://colony.gamewikihub.com/farming/crop-guide/#field-plan">Crop planner</a></li>
 </ul></section>
 </section>
 <section class="game-group" id="caves-of-qud"><h2>Caves of Qud</h2>
@@ -211,7 +247,7 @@
 </section>
     </div>
   </div>
-  <p class="fineprint">This is a selection of guides and news. Check each page for version notes, especially when using mods. <a href="/about#guide-policy">How we check guides</a> · <a href="/contact#corrections">Report a correction</a></p>
+  <p class="fineprint">This is a selection of guides, tools and news. Check each page for version notes, especially when using mods. <a href="/about#guide-policy">How we check guides</a> · <a href="/contact#corrections">Report a correction</a></p>
   <p id="privacy-controls">
             <a href="/privacy-policy#choices">How to change privacy choices</a>
             <button type="button" id="consent-settings" hidden>Privacy and cookie settings</button>

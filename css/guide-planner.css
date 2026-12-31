@@ -6,7 +6,7 @@
 .planner h2 { font-size:1.55rem; line-height:1.3 }
 .planner h3 { font-size:1.12rem; margin-bottom:.2em }
 .planner p { color:#b8bfce }
-.planner :is(button,select,input) { font:inherit; min-height:44px; border:1px solid #485368; color:var(--text); background:var(--bg-2); padding:8px 12px; border-radius:8px; max-width:100% }
+.planner :is(button,select,input,textarea) { font:inherit; min-height:44px; border:1px solid #485368; color:var(--text); background:var(--bg-2); padding:8px 12px; border-radius:8px; max-width:100% }
 .planner :is(button,select) { cursor:pointer }
 .planner button:hover:not(:disabled) { border-color:var(--accent); color:var(--accent) }
 .planner button:disabled { opacity:.55; cursor:default }
@@ -34,7 +34,8 @@
 #saved button { float:right; margin-left:6px }
 .actions { display:flex; gap:8px; flex-wrap:wrap; clear:both }
 #copy:not(:disabled) { color:#100f0c; background:var(--accent); border-color:transparent; font-weight:700 }
-#feedback:not(:empty),#manual { margin-top:12px }
+#format-help,#feedback:not(:empty),#manual { margin-top:12px }
+#manual { width:100%; resize:vertical }
 .game-group { margin:0 0 34px }
 .game-group h2 { border-bottom:1px solid var(--border-light); padding-bottom:10px; color:var(--accent) }
 .task { margin-top:18px }

@@ -13,10 +13,10 @@
   <link rel="alternate" type="application/rss+xml" title="GameWikiHub news" href="/news/feed.xml">
   <link rel="canonical" href="https://gamewikihub.com/guide-planner">
   <link rel="stylesheet" href="/css/style.css?v=20261217">
-  <link rel="stylesheet" href="/css/guide-planner.css?v=20261231">
+  <link rel="stylesheet" href="/css/guide-planner.css?v=20261231-2">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script defer src="/js/privacy-controls.js"></script>
-  <script defer src="/js/guide-planner.js?v=20261231"></script>
+  <script defer src="/js/guide-planner.js?v=20261231-2"></script>
 </head>
 <body>
 <header class="site">
@@ -60,9 +60,14 @@
       <h2 id="list-title">Your reading list</h2>
       <p id="prompt">Use + or add a quick list. Your link saves the order of your picks. Calculator inputs stay on the tool pages.</p>
       <ol id="saved"></ol>
-      <div class="actions"><button type="button" id="copy">Copy list link</button><button type="button" id="empty">Clear list</button></div>
+      <div class="actions">
+        <button type="button" id="copy">Copy list link</button>
+        <button type="button" id="markdown" aria-describedby="format-help">Copy as Markdown</button>
+        <button type="button" id="empty">Clear list</button>
+      </div>
+      <p id="format-help">Markdown gives you a numbered list of direct links for a post or shared notes.</p>
       <p id="feedback" role="status"></p>
-      <input id="manual" aria-label="Reading list link to copy" readonly hidden>
+      <textarea id="manual" rows="4" aria-label="Reading list to copy" readonly hidden></textarea>
     </aside>
     <div id="topics">
 <section class="game-group" id="project-zomboid"><h2>Project Zomboid</h2>

@@ -58,7 +58,7 @@
       toggle.setAttribute('aria-label', (active ? 'Unpin ' : 'Add ') + link.textContent);
       toggle.disabled = !active && list.length >= limit;
     }
-    $('copy').disabled = $('empty').disabled = !list.length;
+    $('copy').disabled = $('markdown').disabled = $('empty').disabled = !list.length;
     $('feedback').textContent = message;
     $('list-title').textContent = 'Your reading list' + (list.length ? ' (' + list.length + '/' + limit + ')' : '');
     for (const jump of document.querySelectorAll('.jump')) {
@@ -94,19 +94,27 @@
     $('matches').textContent = count ? count + (count === 1 ? ' match' : ' matches') : 'No matches. Try another term or reset the filters.';
   }
   $('empty').addEventListener('click', () => { change(null); $('keyword').focus(); });
-  $('copy').addEventListener('click', async () => {
-    const url = location.origin + address();
+  async function copyList(markdown) {
+    // Only export catalog links. Keep fragment targets for individual tools.
+    const text = markdown ? list.map((id, index) => {
+      const {game, link} = catalog.get(id);
+      const title = (game + ' · ' + link.textContent).replace(/[\\[\]]/g, '\\$&');
+      return (index + 1) + '. [' + title + '](' + link.href + ')';
+    }).join('\n') : location.origin + address();
+    $('manual').hidden = true;
     try {
-      await navigator.clipboard.writeText(url);
-      $('feedback').textContent = 'List link copied.';
+      await navigator.clipboard.writeText(text);
+      $('feedback').textContent = markdown ? 'Markdown copied.' : 'List link copied.';
     } catch {
-      $('manual').value = url;
+      $('manual').value = text;
       $('manual').hidden = false;
       $('manual').focus();
       $('manual').select();
-      $('feedback').textContent = 'Copy the selected link.';
+      $('feedback').textContent = 'Copy the selected text.';
     }
-  });
+  }
+  $('copy').addEventListener('click', () => copyList(false));
+  $('markdown').addEventListener('click', () => copyList(true));
   for (const preset of $('starters').querySelectorAll('button')) {
     const ids = preset.dataset.pack.split(',').map(key => picks.get(key));
     if (!ids.every(id => catalog.has(id))) {

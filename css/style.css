@@ -706,11 +706,11 @@ footer.site p {
   margin: 16px 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   gap: 6px;
-  overflow: hidden;
-  contain: layout paint;
+  width: 100%;
+  min-width: 0;
 }
 
 .promo-label {
@@ -720,45 +720,12 @@ footer.site p {
   letter-spacing: 1.5px;
 }
 
-.promo-frame ins.adsbygoogle {
-  display: block;
-  max-width: 100%;
-}
-
-.promo-frame iframe {
-  max-width: 100% !important;
-}
-
-.promo-banner {
-  min-height: 90px;
-  max-height: 90px;
-  width: 100%;
-}
-
-.promo-banner .adsbygoogle {
-  max-width: 100%;
-  height: 90px !important;
-}
-
-.promo-side {
-  width: 100%;
-  min-height: 190px;
-  max-height: 190px;
-}
-
-.promo-side .adsbygoogle {
-  width: 160px !important;
-  height: 160px !important;
-}
-
-aside .promo-frame {
-  margin: 14px 0 0;
-  padding: 8px;
+.promo-frame .promo-label {
+  text-align: center;
 }
 
 /* No reserved ad space on local previews, articles or unfilled placements. */
-.ads-disabled .promo-frame, .promo-frame:has(ins[data-ad-status="unfilled"]) { display:none }
-.promo-frame { max-height:none }
+.promo-frame[hidden], .ads-disabled .promo-frame, .promo-frame:has(ins[data-ad-status="unfilled"]) { display:none }
 .layout main { min-width:0; width:100% }
 .home-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:22px }
 .home-actions a { background:#242535; border:1px solid #545062; border-radius:8px; color:#fff; padding:10px 16px; font-weight:640 }

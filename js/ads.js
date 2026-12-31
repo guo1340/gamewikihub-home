@@ -7,11 +7,11 @@
 
   const productionHosts = new Set(["gamewikihub.com", "www.gamewikihub.com"]);
   const adsAllowedPath =
-    location.pathname === "/" || location.pathname.endsWith("/index.html");
+    location.pathname === "/" || location.pathname === "/index.html";
   const adsDisabled =
     !productionHosts.has(location.hostname) ||
     !adsAllowedPath ||
-    location.search.includes("noads=1");
+    new URLSearchParams(location.search).get("noads") === "1";
 
   if (adsDisabled) {
     document.documentElement.classList.add("ads-disabled");
@@ -48,9 +48,9 @@
   // retry indefinitely ("availableWidth=0"), which is a known cause of
   // Chrome tabs growing until they run out of memory.
   const slotIsRenderable = (slot) => {
-    if (slot.dataset.adsRequested === "true") return false;
+    if (slot.dataset.adsRequested || slot.hasAttribute("data-adsbygoogle-status")) return false;
     if (slot.offsetParent === null) return false; // display:none ancestor
-    return slot.getBoundingClientRect().width > 0;
+    return slot.getBoundingClientRect().width > 0 && getComputedStyle(slot).visibility === "visible";
   };
 
   const requestAd = (slot) => {
@@ -60,46 +60,44 @@
       (window.adsbygoogle = window.adsbygoogle || []).push({});
       return true;
     } catch {
-      // Allow a later retry if the push itself threw.
-      slot.dataset.adsRequested = "false";
+      slot.dataset.adsRequested = "failed";
       return false;
     }
   };
 
-  window.addEventListener("load", async () => {
-    if (window.__gwhLayoutReady) {
-      await window.__gwhLayoutReady;
-    }
-
-    const slots = [...document.querySelectorAll("ins.adsbygoogle")];
-    if (!slots.length) return;
-
+  // The hub has one placement below the directory. Request it only after
+  // the loader is ready and the browser can measure a visible container.
+  const init = async () => {
+    const slot = document.querySelector("main .promo-banner ins.adsbygoogle");
+    if (!slot) return;
     try {
       await loadAdsense();
     } catch {
+      slot.closest(".promo-frame").hidden = true;
       return;
     }
 
-    if (!("IntersectionObserver" in window)) {
-      requestAd(slots[0]);
-      return;
+    let near = !("IntersectionObserver" in window);
+    let visibility, size;
+    const check = () => {
+      if (!near || !slotIsRenderable(slot)) return;
+      visibility?.disconnect();
+      size?.disconnect();
+      requestAd(slot);
+    };
+    if (!near) {
+      visibility = new IntersectionObserver(([entry]) => {
+        near = entry.isIntersecting;
+        check();
+      }, { rootMargin: "200px 0px" });
+      visibility.observe(slot.parentElement);
     }
-
-    // Lazy-load: only request an ad slot as it nears the viewport, and
-    // stop observing it immediately after so it is never requested twice.
-    // A modest rootMargin keeps the number of ad iframes loading at once
-    // low, reducing peak memory use.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          requestAd(entry.target);
-        });
-      },
-      { rootMargin: "200px 0px" }
-    );
-
-    slots.forEach((slot) => observer.observe(slot));
-  });
+    if ("ResizeObserver" in window) {
+      size = new ResizeObserver(check);
+      size.observe(slot);
+    }
+    check();
+  };
+  if (document.readyState === "complete") init();
+  else window.addEventListener("load", init, { once: true });
 })();

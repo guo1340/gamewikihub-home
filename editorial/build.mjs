@@ -164,8 +164,19 @@ const strip=`<!-- news:start -->
           ${news.slice(0,3).map(compact).join("\n          ")}
         </section>
         <!-- news:end -->`;
-outputs.set("index.html",home.replace(zone,()=>strip));
-const basePages = {"":lastEdit,"best-survival-games-2026":"2026-12-17","rimworld-vs-dwarf-fortress":"2026-12-17","which-game-should-you-play-first":"2026-12-17","guide-planner":"2026-12-21",about:"2026-12-21",contact:"2026-12-17","privacy-policy":"2026-12-18","news/":lastEdit};
+// Keep navigation in the initial HTML, independent of redirect handling during rendering.
+let homepage = home.replace(zone,()=>strip);
+for (const part of ["sidebar-left-main", "sidebar-right-featured", "footer"]) {
+  const start = `<!-- ${part}:start -->`, end = `<!-- ${part}:end -->`;
+  const block = new RegExp(start + ".*?" + end, "gs");
+  assert.equal(homepage.match(block)?.length, 1, "Expected one homepage block for " + part);
+  homepage = homepage.replace(block, () => [start,read("partials/" + part + ".html").trim(),end].join("\n"));
+}
+assert(!homepage.includes("data-include="), "Homepage still depends on client-side navigation includes");
+outputs.set("index.html",homepage);
+// News rebuilds must preserve the dates of later, independently edited pages.
+const homeModified = lastEdit > "2026-12-31" ? lastEdit : "2026-12-31";
+const basePages = {"":homeModified,"best-survival-games-2026":"2026-12-17","rimworld-vs-dwarf-fortress":"2026-12-17","which-game-should-you-play-first":"2026-12-17","guide-planner":"2026-12-31",about:"2026-12-21",contact:"2026-12-17","privacy-policy":"2026-12-31","news/":lastEdit};
 const paths = [...Object.entries(basePages), ...news.map(n=>[url(n).slice(1),n.modified||n.published])];
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

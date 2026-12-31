@@ -27,14 +27,13 @@
   const loadAdsense = () => {
     if (scriptPromise) return scriptPromise;
     scriptPromise = new Promise((resolve, reject) => {
-      if (document.querySelector("script[data-adsense-loader]")) {
+      if (Array.from(document.scripts).some(node => node.src === ADSENSE_SRC)) {
         resolve();
         return;
       }
       const script = document.createElement("script");
       script.async = true;
       script.crossOrigin = "anonymous";
-      script.dataset.adsenseLoader = "true";
       script.src = ADSENSE_SRC;
       script.onload = () => resolve();
       script.onerror = () => reject(new Error("adsbygoogle.js failed to load"));

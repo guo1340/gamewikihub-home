@@ -175,8 +175,8 @@ for (const part of ["sidebar-left-main", "sidebar-right-featured", "footer"]) {
 assert(!homepage.includes("data-include="), "Homepage still depends on client-side navigation includes");
 outputs.set("index.html",homepage);
 // News rebuilds must preserve the dates of later, independently edited pages.
-const homeModified = lastEdit > "2026-12-31" ? lastEdit : "2026-12-31";
-const basePages = {"":homeModified,"best-survival-games-2026":"2026-12-17","rimworld-vs-dwarf-fortress":"2026-12-17","which-game-should-you-play-first":"2026-12-17","guide-planner":"2026-12-31",about:"2026-12-21",contact:"2026-12-17","privacy-policy":"2026-12-31","news/":lastEdit};
+const homeModified = lastEdit > "2027-01-01" ? lastEdit : "2027-01-01";
+const basePages = {"":homeModified,"best-survival-games-2026":"2026-12-17","rimworld-vs-dwarf-fortress":"2026-12-17","which-game-should-you-play-first":"2026-12-17","guide-planner":"2027-01-01",about:"2026-12-21",contact:"2026-12-17","privacy-policy":"2026-12-31","news/":lastEdit};
 const paths = [...Object.entries(basePages), ...news.map(n=>[url(n).slice(1),n.modified||n.published])];
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -1,6 +1,8 @@
-#guides, #tools { scroll-margin-top: 90px; }
+#guides, #tools, #collections { scroll-margin-top: 90px; }
+.collection-intro { margin: 0 0 16px; color: #b6becf; }
 /* Native fragment navigation also works when scripts are unavailable. */
-#guides:has(#tools:target) #guide-filter[hidden] ~ #guide-list :is(article, li):not(:has(.tool-kind)) {
+#guides:has(#tools:target) #guide-filter[hidden] ~ #guide-list :is(article, li):not(:has(.tool-kind)),
+#guides:has(#collections:target) #guide-filter[hidden] ~ #guide-list li:not(:has(.collection-kind)) {
   display: none;
 }
 #guides [hidden] { display: none; }
@@ -43,11 +45,13 @@
 .copy-message { font-size: 14px; color: var(--link); }
 .copy-message:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #guide-list li a { display: block; padding: 11px 0; min-height: 44px; font-size: 14px; font-weight: 550; }
-.tool-kind { color: #ffc56a; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.tool-kind, .collection-kind { color: #ffc56a; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.collection-kind { color: #91dfc8; }
 @media (max-width: 530px) {
   .guide-controls input { flex-basis: 100%; }
   .guide-controls button { flex: 1; }
-  #guides, #tools { scroll-margin-top: 10px; }
+  #guide-filter .guide-controls button { padding-inline: 7px; font-size: 14px; }
+  #guides, #tools, #collections { scroll-margin-top: 10px; }
 }
 
 #haul { scroll-margin-top: 90px; margin-block: 2rem; overflow-wrap: anywhere; }

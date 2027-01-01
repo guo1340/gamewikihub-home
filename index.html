@@ -11,7 +11,7 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://gamewikihub.com/" />
     <link rel="stylesheet" href="/css/style.css?v=20261217" />
-    <link rel="stylesheet" href="/css/directory.css?v=20261231a" />
+    <link rel="stylesheet" href="/css/directory.css?v=20270101" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="icon"
@@ -30,7 +30,7 @@
     />
     <meta property="og:url" content="https://gamewikihub.com/" />
     <script defer src="/js/privacy-controls.js"></script>
-    <script defer src="/js/directory.js?v=20261231a"></script>
+    <script defer src="/js/directory.js?v=20270101"></script>
     <script defer src="/js/layout.js?v=20260604-1"></script>
 
     <link rel="alternate" type="application/rss+xml" title="GameWikiHub news" href="/news/feed.xml" />
@@ -90,6 +90,7 @@
           <div class="home-actions">
             <a href="#tools">Browse 15 game tools</a>
             <a href="#guides">Find a guide</a>
+            <a href="#collections">Explore 10 collections</a>
             <a href="/guide-planner">Build a reading list</a>
             <a href="/which-game-should-you-play-first#finder">Find your next game</a>
           </div>
@@ -104,13 +105,15 @@
         <!-- news:end -->
 
         <section id="guides" aria-labelledby="guide-title">
-          <h2 id="guide-title" class="section-title"><span id="tools">Guides and calculators</span></h2>
-          <noscript><p>Interactive calculations need JavaScript. You can still read the guides and worked examples. <a href="#guides">Show all guides</a></p></noscript>
+          <h2 id="guide-title" class="section-title"><span id="tools"><span id="collections">Guides and calculators</span></span></h2>
+          <p class="collection-intro">Planning a run together? Share a collection with your group or <a href="/guide-planner">build your own reading list</a>.</p>
+          <noscript><p>Enable JavaScript for ordered collections and calculations. You can still read the individual guides and worked examples. <a href="#guides">Show all guides</a></p></noscript>
           <div id="guide-filter" role="search" aria-label="Guide directory" hidden>
             <label for="guide-query">Search by game or task</label>
             <div class="guide-controls">
-              <input id="guide-query" type="search" autocomplete="off" placeholder="Try winter food, generator or Kenshi" aria-controls="guide-list">
+              <input id="guide-query" type="search" autocomplete="off" placeholder="Try winter food or Kenshi" aria-controls="guide-list">
               <button id="guide-tools" type="button" aria-pressed="false" aria-controls="guide-list">Tools only</button>
+              <button id="guide-collections" type="button" aria-pressed="false" aria-controls="guide-list">Collections</button>
               <button id="guide-clear" type="button">Clear</button>
             </div>
             <p id="guide-status" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -120,6 +123,7 @@
               <h3><a class="wiki-link" href="https://mewgenics.gamewikihub.com/"><span aria-hidden="true">🐱</span> Mewgenics<span class="wiki-label">Wiki <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Choose one starting stat and log both parents and their kitten. Compare observed matches across litters without assuming a pattern will repeat.</p>
               <ul>
+                <li data-keywords="log hunter fighter genetics parent"><a href="/guide-planner#read=mewgenics.guides.genetics-guide,mewgenics.classes.fighter,mewgenics.classes.hunter"><span class="collection-kind">Collection · 3 links</span>Compare kitten stats and two classes</a></li>
                 <li data-keywords="kitten litter parents starting breeding log genetics inheritance stats"><a href="https://mewgenics.gamewikihub.com/guides/genetics-guide/"><span class="tool-kind">Log</span>Compare kitten and parent stats</a></li>
                 <li data-keywords="tutorial mana food"><a href="https://mewgenics.gamewikihub.com/guides/beginner-guide/">Plan your first adventure</a></li>
                 <li data-keywords="wet burn timing"><a href="https://mewgenics.gamewikihub.com/status/">Check when status effects apply</a></li>
@@ -129,6 +133,8 @@
               <h3><a class="wiki-link" href="https://project-zomboid.gamewikihub.com/"><span aria-hidden="true">🧟</span> Project Zomboid<span class="wiki-label">Wiki <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Keeping a freezer running? Take two fuel readings with the same appliances on. For the winter trip planner, round down to whole hours before you reach your reserve.</p>
               <ul>
+                <li data-keywords="winter generator runtime food water delays"><a href="/guide-planner#read=project-zomboid.skills.electrical,project-zomboid.guides.surviving-winter"><span class="collection-kind">Collection · 2 links</span>Plan a winter trip around freezer power</a></li>
+                <li data-keywords="car vehicle map first aid town"><a href="/guide-planner#read=project-zomboid.maps.rosewood,project-zomboid.vehicles.best-vehicles,project-zomboid.skills.first-aid"><span class="collection-kind">Collection · 3 links</span>Plan a Rosewood supply run</a></li>
                 <li data-keywords="reserve readings consumption hours calculator fridge freezer power fuel gas electricity appliances generators"><a href="https://project-zomboid.gamewikihub.com/skills/electrical/#generator"><span class="tool-kind">Calculator</span>Estimate generator runtime from fuel use</a></li>
                 <li data-keywords="calculator planner trip delay cold weather budget food water fuel winter generator survival"><a href="https://project-zomboid.gamewikihub.com/guides/surviving-winter/#winter-plan"><span class="tool-kind">Calculator</span>Plan winter supplies and freezer power</a></li>
                 <li data-keywords="doors windows forced entry"><a href="https://project-zomboid.gamewikihub.com/weapons/crowbar/">Check what a crowbar can open</a></li>
@@ -139,6 +145,7 @@
               <h3><a class="wiki-link" href="https://kenshi.gamewikihub.com/"><span aria-hidden="true">🏜️</span> Kenshi<span class="wiki-label">Wiki <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Before assigning another hauler, measure plates made and plates moved over equal shifts. Check how many more plates the destination can hold.</p>
               <ul>
+                <li data-keywords="polearm sidearms combat penalties"><a href="/guide-planner#read=kenshi.weapons.polearms,kenshi.guides.armor-penalties,kenshi.weapons.sidearms"><span class="collection-kind">Collection · 3 links</span>Choose indoor weapons and armor</a></li>
                 <li data-keywords="hauler capacity shift storage calculator planner iron plates hauling labor labour workers staffing automation production workforce"><a href="https://kenshi.gamewikihub.com/base-building/automated-production/#plate-planner"><span class="tool-kind">Calculator</span>Plan iron plate production and staffing</a></li>
                 <li data-keywords="weapons calculator indoor outdoors combat polearms"><a href="https://kenshi.gamewikihub.com/weapons/polearms/#polearm-controls"><span class="tool-kind">Calculator</span>Compare polearms indoors and outdoors</a></li>
                 <li data-keywords="building settlement where live outpost squin blister hill scouting"><a href="https://kenshi.gamewikihub.com/base-building/best-base-locations/">Compare starting base locations</a></li>
@@ -150,6 +157,7 @@
               <h3><a class="wiki-link" href="https://foxhole.gamewikihub.com/"><span aria-hidden="true">⚔️</span> Foxhole<span class="wiki-label">Wiki <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Start with the shirt request. Count ready crates, loose Bmats at the Factory and free truck slots to see how many loads each leg needs.</p>
               <ul>
+                <li data-keywords="logistics shirts role truckloads public stockpiles"><a href="/guide-planner#read=foxhole.guides.best-role-for-beginners,foxhole.logistics.scrap-to-frontline,foxhole.logistics.public-stockpiles"><span class="collection-kind">Collection · 3 links</span>Deliver soldier supplies to a base</a></li>
                 <li data-keywords="soldier dispatch delivery runs loads logistics calculator supplies truck shirts crates salvage scrap front bmats basic materials"><a href="https://foxhole.gamewikihub.com/logistics/scrap-to-frontline/#delivery"><span class="tool-kind">Planner</span>Calculate shirt crates and truck runs</a></li>
                 <li data-keywords="refining resources bmats basic materials"><a href="https://foxhole.gamewikihub.com/logistics/refinery-factory-loop/">Get from refinery to factory</a></li>
                 <li data-keywords="supply storage"><a href="https://foxhole.gamewikihub.com/logistics/public-stockpiles/">Use public stockpiles</a></li>
@@ -159,6 +167,7 @@
               <h3><a class="wiki-link" href="https://vintage-story.gamewikihub.com/"><span aria-hidden="true">🪓</span> Vintage Story<span class="wiki-label">Wiki <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Group food by how long it will keep. Enter each batch’s total satiety and usable days to check whether it can feed everyone through winter.</p>
               <ul>
+                <li data-keywords="crops preservation spoilage food"><a href="/guide-planner#read=vintage-story.farming.crop-farming,vintage-story.farming.food-preservation,vintage-story.guides.survive-winter"><span class="collection-kind">Collection · 3 links</span>Choose winter stores before food spoils</a></li>
                 <li data-keywords="days batches perish calculator spoilage survival storage satiety"><a href="https://vintage-story.gamewikihub.com/guides/survive-winter/#winter-planner"><span class="tool-kind">Calculator</span>Check your winter food supply</a></li>
                 <li data-keywords="food shelf perish"><a href="https://vintage-story.gamewikihub.com/building/cellars/">Test a cellar’s storage conditions</a></li>
                 <li data-keywords="ore mining copper"><a href="https://vintage-story.gamewikihub.com/exploration/prospecting/">Space your prospecting scans</a></li>
@@ -168,6 +177,7 @@
               <h3><a class="wiki-link" href="https://caves-of-qud.gamewikihub.com/"><span aria-hidden="true">☢️</span> Caves of Qud<span class="wiki-label">Wiki <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Choose mutations, budget water for the return trip and check which factions will welcome you.</p>
               <ul>
+                <li data-keywords="travel salt marshes map supplies trade"><a href="/guide-planner#read=caves-of-qud.maps.joppa,caves-of-qud.beginner-guide.water-economy,caves-of-qud.maps.salt-marshes"><span class="collection-kind">Collection · 3 links</span>Budget water for a trip from Joppa</a></li>
                 <li data-keywords="money trade drinking"><a href="https://caves-of-qud.gamewikihub.com/beginner-guide/water-economy/">Budget fresh water for a return trip</a></li>
                 <li data-keywords="start artifacts wire"><a href="https://caves-of-qud.gamewikihub.com/maps/joppa/">Find your first quests in Joppa</a></li>
                 <li data-keywords="reputation factions rituals"><a href="https://caves-of-qud.gamewikihub.com/factions/water-rituals/">Weigh the cost of a water ritual</a></li>
@@ -177,6 +187,7 @@
               <h3><a class="wiki-link" href="https://dwarf-fortress.gamewikihub.com/"><span aria-hidden="true">⛏️</span> Dwarf Fortress<span class="wiki-label">Wiki <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Set a steel target, then count iron and pig iron separately. Choose your smelter to see which supplies you still need.</p>
               <ul>
+                <li data-keywords="iron flux fuel smelter"><a href="/guide-planner#read=dwarf-fortress.guides.make-steel,dwarf-fortress.industry.steel-production"><span class="collection-kind">Collection · 2 links</span>Smelt your first steel bars</a></li>
                 <li data-keywords="pig coke charcoal magma iron flux smelter fuel materials bars"><a href="https://dwarf-fortress.gamewikihub.com/industry/steel-production/#steel-planner"><span class="tool-kind">Calculator</span>Calculate iron, flux and fuel for steel</a></li>
                 <li data-keywords="floor plan housing layout bedrooms"><a href="https://dwarf-fortress.gamewikihub.com/fortress/bedrooms-happiness/">Lay out four bedrooms</a></li>
                 <li data-keywords="drinks beer barrel"><a href="https://dwarf-fortress.gamewikihub.com/industry/brewing/">Find out why brewing stopped</a></li>
@@ -186,6 +197,7 @@
               <h3><a class="wiki-link" href="https://colony.gamewikihub.com/"><span aria-hidden="true">🚀</span> Colony Guide<span class="wiki-label">RimWorld <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Use the winter food calculator to find your raw ingredient shortfall. Enter that gap as the crop target. Set “Units already set aside” to zero to avoid counting the same stock twice.</p>
               <ul>
+                <li data-keywords="winter food harvest pantry"><a href="/guide-planner#read=colony,colony.farming.winter-food-calculator,colony.farming.crop-guide"><span class="collection-kind">Collection · 3 links</span>Plan meals and crops for winter</a></li>
                 <li data-keywords="raw ingredients shortage harvest calculator meals colonists stockpile"><a href="https://colony.gamewikihub.com/farming/winter-food-calculator/"><span class="tool-kind">Calculator</span>Estimate food for winter</a></li>
                 <li data-keywords="calculator planner food rice sample farmland crops farming planting tiles fields yield harvest"><a href="https://colony.gamewikihub.com/farming/crop-guide/#field-plan"><span class="tool-kind">Calculator</span>Size crop fields for a food target</a></li>
                 <li data-keywords="calculator pantry cook sick meal shortage prepared food winter stock days"><a href="https://colony.gamewikihub.com/#pantry-title"><span class="tool-kind">Calculator</span>Will ready meals last while the cook is sick?</a></li>
@@ -197,6 +209,7 @@
               <h3><a class="wiki-link" href="https://starsector.gamewikihub.com/"><span aria-hidden="true">🌌</span> Starsector<span class="wiki-label">Wiki <span aria-hidden="true">↗</span></span></a></h3>
               <p class="desc">Budget fuel and supplies for the round trip. For trade profits, enter the cost of replacing what you consume and leave untouched reserves out.</p>
               <ul>
+                <li data-keywords="fuel return profit cargo payback fleet"><a href="/guide-planner#read=starsector.beginner-guides.supply-fuel-basics,starsector.beginner-guides.supply-fuel-basics.trade-plan,starsector.fleet-building.early-game-fleets"><span class="collection-kind">Collection · 3 links</span>Price a trade run and a new freighter</a></li>
                 <li data-keywords="light years distance reserve cost calculator return trip travel range"><a href="https://starsector.gamewikihub.com/beginner-guides/supply-fuel-basics/#fleet-planner"><span class="tool-kind">Planner</span>Budget fleet fuel and supplies</a></li>
                 <li data-keywords="calculator planner fleet credits economy profit trade trading route daily income"><a href="https://starsector.gamewikihub.com/beginner-guides/supply-fuel-basics/#trade-plan"><span class="tool-kind">Calculator</span>Compare trade profits per day</a></li>
                 <li data-keywords="calculator credits cargo profit fleet trading break even payback trips"><a href="https://starsector.gamewikihub.com/fleet-building/early-game-fleets/#freighter"><span class="tool-kind">Calculator</span>When will a freighter pay for itself?</a></li>

@@ -4,6 +4,7 @@
   if (!filter) return;
   const query = document.getElementById("guide-query");
   const tools = document.getElementById("guide-tools");
+  const collections = document.getElementById("guide-collections");
   const status = document.getElementById("guide-status");
   const clean = text => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   function addCopyButton(item, link) {
@@ -55,11 +56,14 @@
     const game = clean(card.querySelector("h3").textContent + " " + card.dataset.alias);
     const links = Array.from(card.querySelectorAll("li"), item => {
       const kind = item.querySelector(".tool-kind")?.textContent;
-      if (kind) addCopyButton(item, item.querySelector("a"));
+      const collection = !!item.querySelector(".collection-kind");
+      if (kind || collection) addCopyButton(item, item.querySelector("a"));
       return {
         item,
         tool: !!kind,
+        collection,
         words: clean([game, item.querySelector("a").lastChild.textContent,
+          collection ? "collections guides reading lists" : "",
           kind ? kind + " tools" : "", item.dataset.keywords].join(" "))
       };
     });
@@ -69,11 +73,13 @@
   function update() {
     const words = clean(query.value).replace(/\b(calculator|planner)s\b/g, "$1").split(" ").filter(Boolean);
     const onlyTools = tools.getAttribute("aria-pressed") === "true";
+    const onlyCollections = collections.getAttribute("aria-pressed") === "true";
     let results = 0, games = 0;
     for (const {card, links} of groups) {
       let count = 0;
       for (const link of links) {
-        const matches = (!onlyTools || link.tool) && words.every(word => link.words.includes(word));
+        const matches = (!onlyTools || link.tool) && (!onlyCollections || link.collection) &&
+          words.every(word => link.words.includes(word));
         link.item.hidden = !matches;
         if (matches) count++;
       }
@@ -86,32 +92,35 @@
       : "No matches. Clear the filters or try a game name.";
   }
 
-  function selectTools(pressed) {
-    if (!pressed && location.hash === "#tools") {
-      history.replaceState(history.state, "", "#guides");
+  function selectMode(hash, sync = false) {
+    if (sync && (["#guides", "#tools", "#collections"].includes(location.hash) || !location.hash)) {
+      history.replaceState(history.state, "", hash);
     }
-    tools.setAttribute("aria-pressed", String(pressed));
+    tools.setAttribute("aria-pressed", String(hash === "#tools"));
+    collections.setAttribute("aria-pressed", String(hash === "#collections"));
     update();
   }
   function followShortcut() {
     query.value = "";
-    selectTools(location.hash === "#tools");
+    selectMode(location.hash);
   }
   window.addEventListener("hashchange", followShortcut);
   // Repeated clicks on the current fragment do not fire hashchange.
-  document.querySelectorAll('.home-actions a[href="#tools"], .home-actions a[href="#guides"]').forEach(link => {
+  document.querySelectorAll('.home-actions a[href="#tools"], .home-actions a[href="#guides"], .home-actions a[href="#collections"]').forEach(link => {
     link.addEventListener("click", event => {
       if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
           location.hash === link.hash) followShortcut();
     });
   });
   query.addEventListener("input", update);
-  tools.addEventListener("click", () => {
-    selectTools(tools.getAttribute("aria-pressed") !== "true");
-  });
+  for (const [button, hash] of [[tools, "#tools"], [collections, "#collections"]]) {
+    button.addEventListener("click", () => {
+      selectMode(button.getAttribute("aria-pressed") === "true" ? "#guides" : hash, true);
+    });
+  }
   document.getElementById("guide-clear").addEventListener("click", () => {
     query.value = "";
-    selectTools(false);
+    selectMode("#guides", true);
     query.focus();
   });
   window.addEventListener("pageshow", update);

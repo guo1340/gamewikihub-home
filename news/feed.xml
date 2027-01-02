@@ -2,6 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
 <title>GameWikiHub news</title><link>https://gamewikihub.com/news/</link><description>Independent updates for strategy and survival players.</description>
 <atom:link href="https://gamewikihub.com/news/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Vintage Story - Vintage Story 1.23 RC1 makes axles creak before they break</title>
+<link>https://gamewikihub.com/news/vintage-story-rc1-axle-warnings/</link><guid>https://gamewikihub.com/news/vintage-story-rc1-axle-warnings/</guid>
+<dc:date>2027-01-02</dc:date>
+<description>Event 30 Dec 2026. If the drive shaft in your workshop starts shaking and creaking, stop and check the machinery. In the unstable 1.23.0-rc.1 build of Vintage Story, axles and gears give these warnings before they break. Overloaded parts break off as items. What changed just before the noise started? If you connected a second machine, check the extra load first. If you geared the line for more speed, look for heat as well. The developers link breakage to excess load and fire to excess speed.</description></item>
 <item><title>Mewgenics - Mewgenics beta changes which kittens you keep and when to look for a Bottle Cap</title>
 <link>https://gamewikihub.com/news/mewgenics-kitten-limit-bottle-cap/</link><guid>https://gamewikihub.com/news/mewgenics-kitten-limit-bottle-cap/</guid>
 <dc:date>2026-12-21</dc:date>

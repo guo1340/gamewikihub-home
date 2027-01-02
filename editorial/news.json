@@ -147,5 +147,20 @@
     "guide": "/patches/",
     "guideLabel": "Compare Mewgenics patch notes by branch",
     "published": "2026-12-21"
+  },
+  {
+    "game": "vintage-story",
+    "slug": "vintage-story-rc1-axle-warnings",
+    "event": "2026-12-30",
+    "kind": "Update",
+    "title": "Vintage Story 1.23 RC1 makes axles creak before they break",
+    "summary": "If the drive shaft in your workshop starts shaking and creaking, stop and check the machinery. In the unstable 1.23.0-rc.1 build of Vintage Story, axles and gears give these warnings before they break. Overloaded parts break off as items.",
+    "impact": "What changed just before the noise started? If you connected a second machine, check the extra load first. If you geared the line for more speed, look for heat as well. The developers link breakage to excess load and fire to excess speed.",
+    "action": "Back up your 1.22 world before trying RC1. On a test copy, run a quern alone, then connect a helve hammer without changing the gearing. If the axle starts shaking, stop the test and disconnect the hammer. Try the quern again at the same input speed. If the warning disappears, investigate the added load before rebuilding the mill.",
+    "source": "https://www.vintagestory.at/blog.html/news/v1230-rc1-the-fighting-fauna-and-fancy-physics-facelift-r451/",
+    "sourceName": "Vintage Story · 1.23.0-rc.1 release notes",
+    "guide": "/crafting/mechanical-power/",
+    "guideLabel": "See how to isolate a quern on a 1.20 workshop layout",
+    "published": "2027-01-02"
   }
 ]
